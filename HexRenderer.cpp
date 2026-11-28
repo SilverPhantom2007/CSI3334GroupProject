@@ -84,7 +84,7 @@
                 int top = y;
                 int radius = 30;
                 int border = 5;
-                int xcoord = (i*radius*2) + j*(radius*sqrt(3)/2) + left; // - (i*border*3)?
+                int xcoord = (i*radius*sqrt(3)) + j*(radius*sqrt(3)/2) + left; // - (i*border*3)?
                 int ycoord = j*(3*radius/2) + top;
                 color black = {0,0,0};
                 color gray = {100,100,100};
