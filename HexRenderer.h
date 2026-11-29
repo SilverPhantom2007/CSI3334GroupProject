@@ -3,7 +3,7 @@
 #include "SDL_Plotter.h"
 
 class HexRenderer {
-
+public:
   void DrawRect(SDL_Plotter &plotter, int x, int y, int width, int height,
                 color fillColor);
   void DrawHex(SDL_Plotter &plotter, int x, int y, int radius, color fillColor);

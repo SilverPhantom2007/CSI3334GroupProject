@@ -73,7 +73,7 @@ SDL_Plotter::SDL_Plotter(int r, int c, bool WITH_SOUND)
   }
 
   // SDL3 removed the explicit window-position arguments used by SDL2.
-  window = SDL_CreateWindow("SDL3 Pixel Drawing", col, row, 0);
+  window = SDL_CreateWindow("Hex Game", col, row, 0);
   if (window == nullptr) {
     SDL_QuitSubSystem(SDL_INIT_VIDEO);
     throw std::runtime_error(makeSDLError("SDL_CreateWindow failed"));
