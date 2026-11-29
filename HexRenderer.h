@@ -2,21 +2,16 @@
 #define HEX_RENDERER_H_
 #include "SDL_Plotter.h"
 
-
 class HexRenderer {
 
-    struct Color {
-        int R, G, B;
-    };
+  void DrawRect(SDL_Plotter &plotter, int x, int y, int width, int height,
+                color fillColor);
+  void DrawHex(SDL_Plotter &plotter, int x, int y, int radius, color fillColor);
+  void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
+  void DrawText(SDL_Plotter &plotter, std::string text, int x, int y, int size,
+                color fillColor);
 
-    void DrawRect(const SDL_Plotter& plotter, int x, int y, int width, int height, Color fillColor);
-    void DrawHex(const SDL_Plotter& plotter, int x, int y, int radius, Color fillColor);
-    void DrawBoard(const SDL_Plotter& plotter, int x, int y, int size);
-    void DrawText(const SDL_Plotter& plotter, std::string text, int x, int y,
-        int size, Color fillColor);
-
-    // will update soon! -RP
-
+  // will update soon! -RP
 };
 
 #endif
