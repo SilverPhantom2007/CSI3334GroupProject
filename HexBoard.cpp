@@ -22,7 +22,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
   bool finalCheck = false;
   for(const HexCell &cell : board){
 
-    // Make sure its cooresponding player
+    // Make sure its corresponding player
       if(cell.GetPlayer() == player){
 
           if(player == 1){
@@ -32,7 +32,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
           }
 
           if (player == 2){
-              if(CheckPlayerWinRecusive(player, cell, visitedCells)){
+              if(CheckPlayerWinRecursive(player, cell, visitedCells)){
                   finalCheck = true;
               }
           }
@@ -43,6 +43,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
   return finalCheck;
 }
 
-bool HexBoard::CheckPlayerWinRecursive(int player, const HexCell &cell,std::unordered_set<HexCell> &visitedCells) {
+bool HexBoard::CheckPlayerWinRecursive(int player, const HexCell &cell,
+    std::unordered_set<HexCell> &visitedCells)const {
   return false;
 }
