@@ -22,6 +22,6 @@ bool HexBoard::CheckPlayerWin(int player) const {
   return false;
 }
 
-bool HexBoard::CheckPlayerWinRecursive(
-    int player, const HexCell &cell,
-    std::unordered_set<HexCell> &visitedCells) {return false;}
+bool HexBoard::CheckPlayerWinRecursive(int player, const HexCell &cell,std::unordered_set<HexCell> &visitedCells) {
+  return false;
+}
