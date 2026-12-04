@@ -19,7 +19,9 @@ bool HexBoard::AddCell(int row, int col, int player) {
 
 bool HexBoard::CheckPlayerWin(int player) const {
   std::unordered_set<HexCell> visitedCells;
-  return false;
+  for(const HexCell &cell : board){
+
+  }
 }
 
 bool HexBoard::CheckPlayerWinRecursive(int player, const HexCell &cell,std::unordered_set<HexCell> &visitedCells) {
