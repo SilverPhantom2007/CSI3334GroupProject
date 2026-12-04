@@ -19,10 +19,17 @@ bool HexBoard::AddCell(int row, int col, int player) {
 
 bool HexBoard::CheckPlayerWin(int player) const {
   std::unordered_set<HexCell> visitedCells;
+  bool finalCheck = false;
   for(const HexCell &cell : board){
 
     // Make sure its cooresponding player
       if(cell.GetPlayer() == player){
+
+          if(player == 1 && cell.GetRow() == 0){
+              if(CheckPlayerWinRecursive(player, cell, visitedCells)){
+                  finalCheck = true;
+              }
+          }
         
 
       }
