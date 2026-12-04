@@ -30,11 +30,16 @@ bool HexBoard::CheckPlayerWin(int player) const {
                   finalCheck = true;
               }
           }
-        
 
+          if (player == 2 && cell.GetRow() == 0){
+              if(CheckPlayerWinRecusive(player, cell, visitedCells)){
+                  finaCheck = true;
+              }
+          }
       }
-
   }
+
+  return finalCheck;
 }
 
 bool HexBoard::CheckPlayerWinRecursive(int player, const HexCell &cell,std::unordered_set<HexCell> &visitedCells) {
