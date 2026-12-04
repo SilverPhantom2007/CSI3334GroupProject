@@ -21,6 +21,12 @@ bool HexBoard::CheckPlayerWin(int player) const {
   std::unordered_set<HexCell> visitedCells;
   for(const HexCell &cell : board){
 
+    // Make sure its cooresponding player
+      if(cell.GetPlayer() == player){
+        
+
+      }
+
   }
 }
 
