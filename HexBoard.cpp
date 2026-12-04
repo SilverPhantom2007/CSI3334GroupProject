@@ -33,7 +33,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
 
           if (player == 2){
               if(CheckPlayerWinRecusive(player, cell, visitedCells)){
-                  finaCheck = true;
+                  finalCheck = true;
               }
           }
       }
