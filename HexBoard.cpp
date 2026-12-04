@@ -2,6 +2,8 @@
 #include "HexCell.h"
 #include <unordered_set>
 
+
+//This is a test
 int HexBoard::GetSize() const { return size; }
 
 bool HexBoard::AddCell(int row, int col, int player) {
@@ -17,9 +19,30 @@ bool HexBoard::AddCell(int row, int col, int player) {
 
 bool HexBoard::CheckPlayerWin(int player) const {
   std::unordered_set<HexCell> visitedCells;
-  return false;
+  bool finalCheck = false;
+  for(const HexCell &cell : board){
+
+    // Make sure its cooresponding player
+      if(cell.GetPlayer() == player){
+
+          if(player == 1){
+              if(CheckPlayerWinRecursive(player, cell, visitedCells)){
+                  finalCheck = true;
+              }
+          }
+
+          if (player == 2){
+              if(CheckPlayerWinRecusive(player, cell, visitedCells)){
+                  finaCheck = true;
+              }
+          }
+      }
+  }
+
+  // returns if its either player 1 or 2 or neither (aka any other number)
+  return finalCheck;
 }
 
-bool HexBoard::CheckPlayerWinRecursive(
-    int player, const HexCell &cell,
-    std::unordered_set<HexCell> &visitedCells) {return false;}
+bool HexBoard::CheckPlayerWinRecursive(int player, const HexCell &cell,std::unordered_set<HexCell> &visitedCells) {
+  return false;
+}
