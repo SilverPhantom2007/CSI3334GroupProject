@@ -39,6 +39,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
       }
   }
 
+  // returns if its either player 1 or 2 or neither (aka any other number)
   return finalCheck;
 }
 
