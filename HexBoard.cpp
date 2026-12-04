@@ -2,6 +2,8 @@
 #include "HexCell.h"
 #include <unordered_set>
 
+
+//This is a test
 int HexBoard::GetSize() const { return size; }
 
 bool HexBoard::AddCell(int row, int col, int player) {
