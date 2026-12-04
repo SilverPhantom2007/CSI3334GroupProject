@@ -17,9 +17,6 @@ void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
   // plotter.update(); // not sure if this is necessary
 }
 
-// NOTE: in the example code, plotter was not const
-// it didn't work as const
-
 void HexRenderer::DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
                           color fillColor) {
 
