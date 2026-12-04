@@ -25,13 +25,13 @@ bool HexBoard::CheckPlayerWin(int player) const {
     // Make sure its cooresponding player
       if(cell.GetPlayer() == player){
 
-          if(player == 1 && cell.GetRow() == 0){
+          if(player == 1){
               if(CheckPlayerWinRecursive(player, cell, visitedCells)){
                   finalCheck = true;
               }
           }
 
-          if (player == 2 && cell.GetRow() == 0){
+          if (player == 2){
               if(CheckPlayerWinRecusive(player, cell, visitedCells)){
                   finaCheck = true;
               }
