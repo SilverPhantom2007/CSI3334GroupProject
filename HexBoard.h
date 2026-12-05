@@ -16,11 +16,12 @@ private:
   int size;
 
   bool CheckPlayerWinRecursive(int player, const HexCell &cell,
-                               std::unordered_set<HexCell> &visitedCells)const;
+                               std::unordered_set<HexCell> &visitedCells) const;
 
 public:
   int GetSize() const;
 
+  int GetCellOwner(int row, int col) const;
   bool AddCell(int row, int col, int player);
   bool CheckPlayerWin(int player) const;
 };

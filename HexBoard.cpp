@@ -5,6 +5,19 @@
 // This is a test
 int HexBoard::GetSize() const { return size; }
 
+int HexBoard::GetCellOwner(int row, int col) const {
+  int owner = 0;
+
+  std::unordered_set<HexCell>::const_iterator cell =
+      board.find(HexCell(row, col));
+
+  if (cell != board.cend()) {
+    owner = cell->GetPlayer();
+  }
+
+  return owner;
+}
+
 bool HexBoard::AddCell(int row, int col, int player) {
   bool added = false;
   HexCell newCell(row, col, player);
