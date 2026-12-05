@@ -21,7 +21,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
   bool finalCheck = false;
   for (const HexCell &cell : board) {
 
-    // Make sure its cooresponding player
+    // Make sure its corresponding player
     if (cell.GetPlayer() == player) {
 
       if (player == 1) {
