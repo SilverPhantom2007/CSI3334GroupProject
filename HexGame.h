@@ -5,7 +5,11 @@
 #include "HexRenderer.h"
 #include "SDL_Plotter.h"
 #include <cstddef>
+#include <cstdint>
 #include <functional>
+#include <iomanip>
+#include <sstream>
+#include <string>
 
 class HexGame {
 private:
@@ -26,6 +30,7 @@ public:
   void playMove(int row, int column, int player); // (used only in Test mode)
   void tick();       // - process a step of the main game loop
   bool IsGameOver(); // returns if the game is finished
+  std::string hashGameState() const;
 };
 
 #endif
