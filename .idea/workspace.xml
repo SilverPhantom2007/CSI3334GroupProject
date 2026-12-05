@@ -132,7 +132,7 @@
       <workItem from="1796344234844" duration="5606000" />
       <workItem from="1796413400831" duration="3183000" />
       <workItem from="1796505194935" duration="1928000" />
-      <workItem from="1796507554152" duration="304000" />
+      <workItem from="1796507554152" duration="615000" />
     </task>
     <task id="LOCAL-00001" summary="compiles">
       <option name="closed" value="true" />
@@ -182,7 +182,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796507002247</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="format + Good Design file!">
+      <option name="closed" value="true" />
+      <created>1796508116434</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796508116434</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
