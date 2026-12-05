@@ -4,17 +4,23 @@ int HexGame::GetBoardSize() const { return board.GetSize(); }
 int HexGame::GetCurrentPlayer() const { return playerTurn; }
 int HexGame::GetGameStatus() const { return gameStatus; }
 
-void HexGame::StartGame() {
-  // FIX
+bool HexGame::StartGame() {
+  bool started = false;
+
+  if (gameStatus < 0) {
+    playerTurn = 1;
+    turnNumber = 1;
+    gameStatus = 0;
+    started = true;
+  }
+
+  return started;
 }
 void HexGame::PlayMove(int row, int column, int player) {
   // FIX
 }
-void HexGame::Tick() {
-  // do stuff
-}
 
-std::string HexGame::hashGameState() const {
+std::string HexGame::HashGameState() const {
   const uint64_t MOD = 1000000007ULL;
   const uint64_t BASE = 31;
 

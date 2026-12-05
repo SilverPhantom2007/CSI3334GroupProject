@@ -14,21 +14,21 @@
 class HexGame {
 private:
   HexBoard board;
-  HexRenderer renderer;
-  SDL_Plotter plotter;
   int playerTurn;
   int turnNumber;
+  int gameStatus;
   bool inTestMode;
-  bool gameStatus;
 
 public:
   int GetBoardSize() const;
   int GetCurrentPlayer() const;
-  int GetGameStatus() const; // 0 = unset, 1 or 2 to indicate winning player
-  void StartGame();          // - starts the game
+  int GetGameStatus()
+      const; // -1 = unstarted, 0 = playing, 1 or 2 to indicate winning player
+  bool StartGame(); // - starts the game, returns if successfully started
   void PlayMove(int row, int column, int player); // (used only in Test mode)
   void Tick(); // - process a step of the main game loop
-  std::string hashGameState() const;
+  void ResetGame();
+  std::string HashGameState() const;
 };
 
 #endif
