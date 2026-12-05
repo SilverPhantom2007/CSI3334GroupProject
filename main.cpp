@@ -13,6 +13,11 @@ int main(int argc, char ** argv)
     HexRenderer renderer;
     char choice;
     HexTester t;
+    SDL_Plotter p;
+
+    //test sound
+    p.initSound("GoodDesign.wav");
+    p.playSound("GoodDesign.wav");
 
     //choose test or normal mode
     cout << "Play in test mode? (y/n)  ";
@@ -32,4 +37,6 @@ int main(int argc, char ** argv)
             }
         }
     }
+
+    return 0;
 }
