@@ -6,37 +6,34 @@
 
 using namespace std;
 
-int main(int argc, char ** argv)
-{
-    int height = 500;
-    int width = 1000;
-    HexRenderer renderer;
-    char choice;
-    HexTester t;
-    SDL_Plotter p;
+int main(int argc, char **argv) {
+  int height = 500;
+  int width = 1000;
+  HexRenderer renderer;
+  char choice;
+  HexTester t;
 
-    //test sound
+  // choose test or normal mode
+  cout << "Play in test mode? (y/n)  ";
+  cin >> choice;
+  if (choice == 'y') {
+    t.test();
+  } else {
+    SDL_Plotter p(height, width);
+
+    // test sound
     p.initSound("GoodDesign.wav");
     p.playSound("GoodDesign.wav");
 
-    //choose test or normal mode
-    cout << "Play in test mode? (y/n)  ";
-    cin >> choice;
-    if (choice == 'y') {
-        t.test();
-    }
-    else {
-        SDL_Plotter g(height,width);
-        while (!g.getQuit())
-        {
-            renderer.DrawBoard(g, 50, 50, 7);
+    while (!p.getQuit()) {
+      renderer.DrawBoard(p, 50, 50, 7);
 
-            g.update();
-            if(g.kbhit()){
-                g.getKey();
-            }
-        }
+      p.update();
+      if (p.kbhit()) {
+        p.getKey();
+      }
     }
+  }
 
-    return 0;
+  return 0;
 }

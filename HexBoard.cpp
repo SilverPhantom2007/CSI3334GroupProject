@@ -32,6 +32,8 @@ bool HexBoard::AddCell(int row, int col, int player) {
 bool HexBoard::CheckPlayerWin(int player) const {
   std::unordered_set<HexCell> visitedCells;
   bool finalCheck = false;
+
+  // this isn't quite right. needs to check starting at a side.
   for (const HexCell &cell : board) {
 
     // Make sure its corresponding player
