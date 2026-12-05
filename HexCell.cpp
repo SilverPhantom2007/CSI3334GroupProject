@@ -12,12 +12,12 @@ const HexCell &HexCell::operator=(const HexCell &rhs) {
   return *this;
 }
 
-inline int HexCell::GetRow() const { return row; }
-inline int HexCell::GetCol() const { return col; }
-inline int HexCell::GetPlayer() const { return player; }
+int HexCell::GetRow() const { return row; }
+int HexCell::GetCol() const { return col; }
+int HexCell::GetPlayer() const { return player; }
 
 inline void HexCell::SetPlayer(int player) { this->player = player; }
 
-bool HexCell::operator==(const HexCell &rhs) const{
+bool HexCell::operator==(const HexCell &rhs) const {
   return row == rhs.row && col == rhs.col;
 }
