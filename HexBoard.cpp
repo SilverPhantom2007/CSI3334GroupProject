@@ -62,3 +62,5 @@ bool HexBoard::CheckPlayerWinRecursive(
     std::unordered_set<HexCell> *visitedCells) const {
   return false;
 }
+
+void HexBoard::ResetBoard() { board.clear(); }

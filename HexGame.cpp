@@ -16,8 +16,35 @@ bool HexGame::StartGame() {
 
   return started;
 }
-void HexGame::PlayMove(int row, int column, int player) {
-  // FIX
+
+bool HexGame::PlayMove(int row, int col, int player) {
+  bool played = false;
+  bool causedWin = false;
+
+  played = board.AddCell(row, col, player);
+  if (played) {
+    causedWin = board.CheckPlayerWin(player);
+
+    if (causedWin) {
+      gameStatus = player;
+    } else {
+      if (playerTurn == 1) {
+        playerTurn = 2;
+      } else {
+        playerTurn = 1;
+        ++turnNumber;
+      }
+    }
+  }
+
+  return played;
+}
+
+void HexGame::ResetGame() {
+  gameStatus = -1;
+  turnNumber = 0;
+  playerTurn = 0;
+  board.ResetBoard();
 }
 
 std::string HexGame::HashGameState() const {
