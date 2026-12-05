@@ -19,20 +19,15 @@ private:
   int playerTurn;
   int turnNumber;
   bool inTestMode;
-  bool started;
+  bool gameStatus;
 
 public:
-  int getBoardSize() const;
-
-  int getCellOwner(int row, int col) const;
-
-  int getCurrentPlayer() const;
-
-  int getGameStatus() const; // 0 = unset, 1 or 2 to indicate winning player
-  void startGame(); // - starts the game
-  void playMove(int row, int column, int player); // (used only in Test mode)
-  void tick(); // - process a step of the main game loop
-  bool IsGameOver(); // returns if the game is finished
+  int GetBoardSize() const;
+  int GetCurrentPlayer() const;
+  int GetGameStatus() const; // 0 = unset, 1 or 2 to indicate winning player
+  void StartGame();          // - starts the game
+  void PlayMove(int row, int column, int player); // (used only in Test mode)
+  void Tick(); // - process a step of the main game loop
   std::string hashGameState() const;
 };
 
