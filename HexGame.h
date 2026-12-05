@@ -20,6 +20,8 @@ private:
   bool inTestMode;
 
 public:
+  HexGame(int boardSize, bool inTestMode = false);
+
   int GetBoardSize() const;
   int GetCurrentPlayer() const;
 
