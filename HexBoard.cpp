@@ -8,7 +8,8 @@ int HexBoard::GetSize() const { return size; }
 bool HexBoard::AddCell(int row, int col, int player) {
   bool added = false;
   HexCell newCell(row, col, player);
-  if (board.find(newCell) == board.end()) { // newCell isn't found
+  if (board.find(newCell) == board.end()) {
+    // newCell isn't found
     // https://en.cppreference.com/cpp/container/unordered_set/find
     // https://en.cppreference.com/cpp/container/unordered_set/end
     added = board.insert(newCell).second;
@@ -19,11 +20,9 @@ bool HexBoard::AddCell(int row, int col, int player) {
 bool HexBoard::CheckPlayerWin(int player) const {
   std::unordered_set<HexCell> visitedCells;
   bool finalCheck = false;
-  for (const HexCell &cell : board) {
-
+  for (const HexCell &cell: board) {
     // Make sure its corresponding player
     if (cell.GetPlayer() == player) {
-
       if (player == 1) {
         if (CheckPlayerWinRecursive(player, cell, visitedCells)) {
           finalCheck = true;
@@ -43,7 +42,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
 }
 
 bool HexBoard::CheckPlayerWinRecursive(
-    int player, const HexCell &cell,
-    std::unordered_set<HexCell> &visitedCells) const {
+  int player, const HexCell &cell,
+  std::unordered_set<HexCell> &visitedCells) const {
   return false;
 }

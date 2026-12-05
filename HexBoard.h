@@ -12,17 +12,19 @@
 
 class HexBoard {
 private:
-  std::unordered_set<HexCell> board;
-  int size;
+    std::unordered_set<HexCell> board;
+    int size;
 
-  bool CheckPlayerWinRecursive(int player, const HexCell &cell,
-                               std::unordered_set<HexCell> &visitedCells)const;
+    bool CheckPlayerWinRecursive(int player, const HexCell &cell,
+                                 std::unordered_set<HexCell> &visitedCells)
+    const;
 
 public:
-  int GetSize() const;
+    int GetSize() const;
 
-  bool AddCell(int row, int col, int player);
-  bool CheckPlayerWin(int player) const;
+    bool AddCell(int row, int col, int player);
+
+    bool CheckPlayerWin(int player) const;
 };
 
 #endif

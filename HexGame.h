@@ -23,12 +23,15 @@ private:
 
 public:
   int getBoardSize() const;
+
   int getCellOwner(int row, int col) const;
+
   int getCurrentPlayer() const;
+
   int getGameStatus() const; // 0 = unset, 1 or 2 to indicate winning player
-  void startGame();          // - starts the game
+  void startGame(); // - starts the game
   void playMove(int row, int column, int player); // (used only in Test mode)
-  void tick();       // - process a step of the main game loop
+  void tick(); // - process a step of the main game loop
   bool IsGameOver(); // returns if the game is finished
   std::string hashGameState() const;
 };

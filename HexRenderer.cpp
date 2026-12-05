@@ -19,7 +19,6 @@ void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
 
 void HexRenderer::DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
                           color fillColor) {
-
   // x and y are the center of the hexagon
   // larger y value is lower on screen
 
@@ -89,10 +88,12 @@ void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
       color black = {0, 0, 0};
       color gray = {100, 100, 100};
       DrawHex(plotter, xcoord, ycoord, radius + border, black); // border
-      DrawHex(plotter, xcoord, ycoord, radius, gray);           // center of hex
+      DrawHex(plotter, xcoord, ycoord, radius, gray); // center of hex
     }
   }
 }
 
-void HexRenderer::DrawText(SDL_Plotter &plotter, std::string text, int x, int y,
-                           int size, color fillColor) {}
+void HexRenderer::DrawText(SDL_Plotter &plotter, std::string text, int x,
+                           int y,
+                           int size, color fillColor) {
+}

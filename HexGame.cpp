@@ -1,11 +1,14 @@
 #include "HexGame.h"
 
 int HexGame::getBoardSize() const { return board.GetSize(); }
+
 int HexGame::getCellOwner(int row, int col) const {
   // do stuff
   return 0;
 }
+
 int HexGame::getCurrentPlayer() const { return playerTurn; }
+
 int HexGame::getGameStatus() const {
   int status = 0;
 
@@ -17,12 +20,15 @@ int HexGame::getGameStatus() const {
 void startGame() {
   // FIX
 }
+
 void playMove(int row, int column, int player) {
   // FIX
 }
+
 void tick() {
   // do stuff
 }
+
 bool IsGameOver() {
   return false; // FIX
 }
@@ -54,7 +60,7 @@ std::string HexGame::hashGameState() const {
   // Convert to eight-digit uppercase hexadecimal
   std::ostringstream output;
   output << std::uppercase << std::hex << std::setw(8) << std::setfill('0')
-         << hash;
+      << hash;
 
   return output.str();
 }
