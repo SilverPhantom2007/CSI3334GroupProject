@@ -24,6 +24,8 @@ public:
   int GetCellOwner(int row, int col) const;
   bool AddCell(int row, int col, int player);
   bool CheckPlayerWin(int player) const;
+
+  void ResetBoard();
 };
 
 #endif

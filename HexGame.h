@@ -22,12 +22,19 @@ private:
 public:
   int GetBoardSize() const;
   int GetCurrentPlayer() const;
-  int GetGameStatus()
-      const; // -1 = unstarted, 0 = playing, 1 or 2 to indicate winning player
-  bool StartGame(); // - starts the game, returns if successfully started
-  void PlayMove(int row, int column, int player); // (used only in Test mode)
-  void Tick(); // - process a step of the main game loop
+
+  // -1 = unstarted, 0 = playing, 1 or 2 to indicate winning player
+  int GetGameStatus() const;
+
+  // - starts the game, returns if successfully started
+  bool StartGame();
+
+  // tries to place a cell, returns if successfully
+  // placed. Also updates gameStatus if it caused a win
+  bool PlayMove(int row, int col, int player);
+
   void ResetGame();
+
   std::string HashGameState() const;
 };
 
