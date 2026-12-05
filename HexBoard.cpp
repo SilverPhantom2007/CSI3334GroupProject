@@ -40,13 +40,13 @@ bool HexBoard::CheckPlayerWin(int player) const {
     if (cell.GetPlayer() == player) {
 
       if (player == 1) {
-        if (CheckPlayerWinRecursive(player, cell, visitedCells)) {
+        if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
           finalCheck = true;
         }
       }
 
       if (player == 2) {
-        if (CheckPlayerWinRecursive(player, cell, visitedCells)) {
+        if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
           finalCheck = true;
         }
       }
@@ -59,6 +59,6 @@ bool HexBoard::CheckPlayerWin(int player) const {
 
 bool HexBoard::CheckPlayerWinRecursive(
     int player, const HexCell &cell,
-    std::unordered_set<HexCell> &visitedCells) const {
+    std::unordered_set<HexCell> *visitedCells) const {
   return false;
 }
