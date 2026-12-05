@@ -1,3 +1,4 @@
+#include "HexGame.h"
 #include "HexRenderer.h"
 #include "HexTester.h"
 #include <iostream>
@@ -7,19 +8,20 @@
 using namespace std;
 
 int main(int argc, char **argv) {
-  int height = 500;
-  int width = 1000;
+  const int HEIGHT = 500;
+  const int WIDTH = 1000;
+  HexGame game;
   HexRenderer renderer;
-  char choice;
   HexTester t;
 
+  char choice;
   // choose test or normal mode
   cout << "Play in test mode? (y/n)  ";
   cin >> choice;
   if (choice == 'y') {
     t.test();
   } else {
-    SDL_Plotter p(height, width);
+    SDL_Plotter p(HEIGHT, WIDTH);
 
     // test sound
     p.initSound("GoodDesign.wav");
