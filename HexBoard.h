@@ -19,6 +19,8 @@ private:
                                std::unordered_set<HexCell> *visitedCells) const;
 
 public:
+  HexBoard(int size);
+
   int GetSize() const;
 
   int GetCellOwner(int row, int col) const;

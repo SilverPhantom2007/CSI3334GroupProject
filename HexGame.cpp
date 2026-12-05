@@ -1,4 +1,8 @@
 #include "HexGame.h"
+#include "HexBoard.h"
+
+HexGame::HexGame(int boardSize, bool inTestMode)
+    : board(boardSize), gameStatus(-1), inTestMode(inTestMode) {}
 
 int HexGame::GetBoardSize() const { return board.GetSize(); }
 int HexGame::GetCurrentPlayer() const { return playerTurn; }

@@ -2,7 +2,8 @@
 #include "HexCell.h"
 #include <unordered_set>
 
-// This is a test
+HexBoard::HexBoard(int size) : size(size) {}
+
 int HexBoard::GetSize() const { return size; }
 
 int HexBoard::GetCellOwner(int row, int col) const {

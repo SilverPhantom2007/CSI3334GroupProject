@@ -10,7 +10,6 @@ using namespace std;
 int main(int argc, char **argv) {
   const int HEIGHT = 500;
   const int WIDTH = 1000;
-  HexGame game;
   HexRenderer renderer;
   HexTester t;
 
