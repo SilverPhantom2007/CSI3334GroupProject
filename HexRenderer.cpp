@@ -135,7 +135,9 @@ void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int s
       }
     }
   }
-
+  DrawHex(plotter, ((size - 2) * radius * sqrt(3)) + left, top, radius + border2, red);
+  DrawHex(plotter, ((size - 2) * radius * sqrt(3)) + (size - 1) * (radius * sqrt(3) / 2) + left,
+   (size - 1) * (3 * radius / 2) + top, radius + border2, red);
 }
 
 void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {

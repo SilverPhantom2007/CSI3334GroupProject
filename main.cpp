@@ -1,7 +1,6 @@
 #include "HexGame.h"
 #include "HexRenderer.h"
 #include "HexTester.h"
-#include "MenuScreen.h"
 #include <iostream>
 
 #include "SDL_Plotter.h"
@@ -13,29 +12,27 @@ int main(int argc, char **argv) {
   const int WIDTH = 1700;
   // FIXME should the window size be bigger?
   HexRenderer renderer;
-  HexTester test;
-  MenuScreen menu;
-  char choice;
+  HexTester t("hex_sample_input.txt");
 
+  char choice;
   // choose test or normal mode
   cout << "Play in test mode? (y/n)  ";
   cin >> choice;
   if (choice == 'y') {
-    test.test();
+    t.Test();
   } else {
-    SDL_Plotter plotter(HEIGHT, WIDTH);
+    SDL_Plotter p(HEIGHT, WIDTH);
 
     // test sound
-    plotter.initSound("GoodDesign.wav");
-    plotter.playSound("GoodDesign.wav");
+    p.initSound("GoodDesign.wav");
+    p.playSound("GoodDesign.wav");
 
-    while (!plotter.getQuit()) {
-      menu.drawFullMenuScreen(plotter);
-      //renderer.DrawBoard(plotter, 100, 100, 7);
+    while (!p.getQuit()) {
+      renderer.DrawBoard(p, 50, 50, 7);
 
-      plotter.update();
-      if (plotter.kbhit()) {
-        plotter.getKey();
+      p.update();
+      if (p.kbhit()) {
+        p.getKey();
       }
     }
   }

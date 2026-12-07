@@ -13,6 +13,9 @@ HexBoard::HexBoard(int size) : size(size) {}
 int HexBoard::GetSize() const { return size; }
 
 // Good!
+void HexBoard::SetSize(int size) { this->size = size; }
+
+// Good!
 int HexBoard::GetCellOwner(int row, int col) const {
   int owner = 0;
 
@@ -29,12 +32,16 @@ int HexBoard::GetCellOwner(int row, int col) const {
 // Good!
 bool HexBoard::AddCell(int row, int col, int player) {
   bool added = false;
-  HexCell newCell(row, col, player);
-  if (board.find(newCell) == board.end()) { // newCell isn't found
-    // https://en.cppreference.com/cpp/container/unordered_set/find
-    // https://en.cppreference.com/cpp/container/unordered_set/end
-    added = board.insert(newCell).second;
+
+  if (row >= 0 && row < size && col >= 0 && col < size) {
+    HexCell newCell(row, col, player);
+    if (board.find(newCell) == board.end()) { // newCell isn't found
+      // https://en.cppreference.com/cpp/container/unordered_set/find
+      // https://en.cppreference.com/cpp/container/unordered_set/end
+      added = board.insert(newCell).second;
+    }
   }
+
   return added;
 }
 
