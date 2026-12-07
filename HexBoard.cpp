@@ -47,9 +47,10 @@ bool HexBoard::CheckPlayerWin(int player) const {
 
   // this isn't quite right. needs to check starting at a side.
   // Victor - ok  added GetRow/GetCol to check specifically for specific side
-  // Addison - I added the !finalCheck condition to the loop so that it immediately exits
-  //   instead of calling the recursive function on cells that don't need to be checked
-  for (const HexCell &cell : board; !finalCheck) {
+  // Addison - we need to be sure to exit the loop once finalCheck = true so that
+  //     we don't perform a recursive call on cells that don't need to be checked.
+  //     Change it to a standard for loop??
+  for (const HexCell &cell : board) {
 
     // Make sure its corresponding player
     if (cell.GetPlayer() == player) {
