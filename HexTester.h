@@ -12,6 +12,7 @@ private:
   std::string testInputFile;
 
 public:
+  HexTester(); // may not be necessary
   HexTester(HexGame *game, std::string inFile);
 
   void test();
