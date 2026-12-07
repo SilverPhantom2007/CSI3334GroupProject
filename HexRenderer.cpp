@@ -17,76 +17,149 @@ void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
   // plotter.update(); // not sure if this is necessary
 }
 
-void HexRenderer::DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
-                          color fillColor) {
-  // x and y are the center of the hexagon
-  // larger y value is lower on screen
 
-  int centerX = x;
-  int topY = y - radius;
-  int bottomY = y + radius;
-
-  int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
-  int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
-  int topMidY = y - radius / 2;
-  int bottomMidY = y + radius / 2;
-
-  // plots the middle rectangle of the hexagon
-  for (int i = leftX; i < rightX; i++) {
-    for (int j = topMidY; j < bottomMidY; j++) {
-      plotter.plotPixel(i, j, fillColor);
+void HexRenderer::DrawHexCenter(SDL_Plotter& plotter, int x, int y, int radius, color fillColor) {
+    int leftX = static_cast<int>(x - (radius* sqrt(3) / 2));
+    int rightX = static_cast<int>(x + (radius* sqrt(3) / 2));
+    int topMidY = y - radius/2;
+    int bottomMidY = y + radius/2;
+        for (int i = leftX; i < rightX; i++) {
+        for (int j = topMidY; j < bottomMidY; j++) {
+            plotter.plotPixel(i,j,fillColor);
+        }
     }
-  }
-
-  // right side triangles
-  for (int i = centerX; i < rightX; i++) {
-    for (int j = topY; j < topMidY; j++) {
-      if (j >= y - radius - ((x - i) / sqrt(3))) {
-        plotter.plotPixel(i, j, fillColor);
-      }
-    }
-    for (int j = bottomMidY; j < bottomY; j++) {
-      if (j <= y + radius + ((x - i) / sqrt(3))) {
-        plotter.plotPixel(i, j, fillColor);
-      }
-    }
-  }
-
-  // left side triangles
-  for (int i = leftX; i < centerX; i++) {
-    for (int j = topY; j < topMidY; j++) {
-      if (j >= y - radius + ((x - i) / sqrt(3))) {
-        plotter.plotPixel(i, j, fillColor);
-      }
-    }
-    for (int j = bottomMidY; j < bottomY; j++) {
-      if (j <= y + radius - ((x - i) / sqrt(3))) {
-        plotter.plotPixel(i, j, fillColor);
-      }
-    }
-  }
 }
 
-// how do we link each individual cell to the board?
+void HexRenderer::DrawHexTopLeft(SDL_Plotter& plotter, int x, int y, int radius, color fillColor) {
+    int centerX = x;
+    int topY = y - radius;
+    int leftX = static_cast<int>(x - (radius* sqrt(3) / 2));
+    int topMidY = y - radius/2;
 
-void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
+    for (int j = topY; j < topMidY; j++) {
+      for (int i = leftX; i < centerX; i++) {
+        if (j >= y - radius + ((x-i) / sqrt(3))) {
+          plotter.plotPixel(i,j,fillColor);
+        }
+      }
+    }
+}
+
+void HexRenderer::DrawHexTopRight(SDL_Plotter& plotter, int x, int y, int radius, color fillColor) {
+    int centerX = x;
+    int topY = y - radius;
+    int rightX = static_cast<int>(x + (radius* sqrt(3) / 2));
+    int topMidY = y - radius/2;
+
+    for (int j = topY; j < topMidY; j++) {
+      for (int i = centerX; i < rightX; i++) {
+        if (j >= y - radius - ((x-i) / sqrt(3))) {
+          plotter.plotPixel(i,j,fillColor);
+        }
+      }
+    }
+}
+
+void HexRenderer::DrawHexBottomLeft(SDL_Plotter& plotter, int x, int y, int radius, color fillColor) {
+    int centerX = x;
+    int bottomY = y + radius;
+    int leftX = static_cast<int>(x - (radius* sqrt(3) / 2));
+    int bottomMidY = y + radius/2;
+
+    for (int j = bottomMidY; j < bottomY; j++) {
+      for (int i = leftX; i < centerX; i++) {
+        if (j <= y + radius - ((x-i) / sqrt(3))) {
+          plotter.plotPixel(i,j,fillColor);
+        }
+      }
+    } 
+}
+
+void HexRenderer::DrawHexBottomRight(SDL_Plotter& plotter, int x, int y, int radius, color fillColor) {
+    int centerX = x;
+    int bottomY = y + radius;
+    int rightX = static_cast<int>(x + (radius* sqrt(3) / 2));
+    int bottomMidY = y + radius/2;
+    for (int j = bottomMidY; j < bottomY; j++) {
+      for (int i = centerX; i < rightX; i++) {
+        if (j <= y + radius + ((x-i) / sqrt(3))) {
+          plotter.plotPixel(i,j,fillColor);
+        }
+      }
+    }
+}
+
+void HexRenderer::DrawHex(SDL_Plotter& plotter, int x, int y, int radius, color fillColor) {
+    DrawHexCenter(plotter,x,y,radius,fillColor);
+    DrawHexTopLeft(plotter,x,y,radius,fillColor);
+    DrawHexTopRight(plotter,x,y,radius,fillColor);
+    DrawHexBottomLeft(plotter,x,y,radius,fillColor);
+    DrawHexBottomRight(plotter,x,y,radius,fillColor);
+}
+
+void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size) {
+  int radius = 50;
+  int border2 = 20;
+
+  color red = {158, 17, 17};
+  color blue = {17, 64, 158};
+  color purple = {88,41,88};
+
+  for (int i = 0; i < size; i++) {
+    for (int j = 0; j < size; j++) {
+      int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
+      int ycoord = j * (3 * radius / 2) + top;
+      if (j == 0 || j == size - 1) {
+        DrawHex(plotter, xcoord, ycoord, radius + border2, red);
+      }
+      if (i == 0 || i == size - 1) {
+        DrawHex(plotter, xcoord, ycoord, radius + border2, blue);
+      }
+      if (i == 0 && j == 0) {
+        DrawHexTopLeft(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHexTopRight(plotter, xcoord, ycoord, radius + border2, red);
+      }
+      if (i == size - 1 && j == size - 1) {
+        DrawHexBottomLeft(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHexBottomRight(plotter, xcoord, ycoord, radius + border2, red);
+      }
+      if (i == 0 && j == size - 1) {
+        DrawHexBottomRight(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHexBottomLeft(plotter, xcoord, ycoord, radius + border2, purple);
+      }
+      if (i == size - 1 && j == 0) {
+        DrawHexTopLeft(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHexTopRight(plotter, xcoord, ycoord, radius + border2, purple);
+      }
+    }
+  }
+
+}
+
+void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   // (x,y) is set as the center of the top left hexagon
   // Board features: individual hexagons (outlined, can be done with two
   // overlapping hexagons),
   //      red side and blue side at the top/bottom
+  int left = x;
+  int top = y;
+  int radius = 50;
+  int border = 5;
+
+  color red = {158, 17, 17};
+  color blue = {17, 64, 158};
+
+  DrawBoardBorder(plotter,left,top,size);
 
   // draws all the hexagons
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
       // radius is a function of size?
-      int left = x;
-      int top = y;
-      int radius = 30;
-      int border = 5;
       int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
       int ycoord = j * (3 * radius / 2) + top;
       color black = {0, 0, 0};
       color gray = {100, 100, 100};
+
       DrawHex(plotter, xcoord, ycoord, radius + border, black); // border
       DrawHex(plotter, xcoord, ycoord, radius, gray); // center of hex
     }
