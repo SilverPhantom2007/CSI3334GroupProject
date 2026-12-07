@@ -1,4 +1,4 @@
-#include "Menu_Screen.h"
+#include "MenuScreen.h"
 
 void MenuScreen::drawFullMenuScreen(SDL_Plotter& plotter) {
     drawWordHex(plotter);
@@ -42,9 +42,15 @@ void MenuScreen::drawWordHex(SDL_Plotter& plotter) {
     drawH(plotter,200,300,150,300,{0,0,0});
     drawE(plotter,380,300,150,300,{0,0,0});
     drawX(plotter,560,300,150,300,{0,0,0});
-
 }
 
+// Rn it's just 3 black boxes
+// add the numbers 7 9 and 11 
+// make a function draw7 draw9 and draw11 for each
+// make sure sizes aren't hardcoded
+// call each function in the appropriate place
+// add a border to the box if desired 
+// maybe box can be gray
 void MenuScreen::drawSizeOptions(SDL_Plotter& plotter) {
     int boxWidth = 160;
     int boxHeight = 80;

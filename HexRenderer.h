@@ -20,7 +20,7 @@ public:
     void DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
 
-    void DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size);
+    void DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
     void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
 
     void DrawText(SDL_Plotter &plotter, std::string text, int x, int y,

@@ -97,9 +97,11 @@ void HexRenderer::DrawHex(SDL_Plotter& plotter, int x, int y, int radius, color 
     DrawHexBottomRight(plotter,x,y,radius,fillColor);
 }
 
-void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size) {
-  int radius = 50;
+void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius) {
   int border2 = 20;
+  if (radius <= 30) {
+    border2 = 15;
+  }
 
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
@@ -143,13 +145,26 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   //      red side and blue side at the top/bottom
   int left = x;
   int top = y;
-  int radius = 50;
+  int radius = 0;
   int border = 5;
+
+  if (size <= 7) {
+    radius = 50;
+  }
+  else if (size < 12) {
+    radius = 35;
+  }
+  else if (size < 15) {
+    radius = 30;
+  }
+  else {
+    radius = 20;
+  }
 
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
 
-  DrawBoardBorder(plotter,left,top,size);
+  DrawBoardBorder(plotter,left,top,size,radius);
 
   // draws all the hexagons
   for (int i = 0; i < size; i++) {
