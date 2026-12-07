@@ -5,8 +5,18 @@ HexGame::HexGame(int boardSize, bool inTestMode)
     : board(boardSize), gameStatus(-1), inTestMode(inTestMode) {}
 
 int HexGame::GetBoardSize() const { return board.GetSize(); }
+bool HexGame::SetBoardSize(int boardSize) {
+  bool set = false;
+  if (gameStatus < 0) {
+    board.SetSize(boardSize);
+    set = true;
+  }
+  return set;
+}
+
 int HexGame::GetCurrentPlayer() const { return playerTurn; }
 int HexGame::GetGameStatus() const { return gameStatus; }
+int HexGame::GetTurnNumber() const { return turnNumber; }
 
 bool HexGame::StartGame() {
   bool started = false;
@@ -25,18 +35,20 @@ bool HexGame::PlayMove(int row, int col, int player) {
   bool played = false;
   bool causedWin = false;
 
-  played = board.AddCell(row, col, player);
-  if (played) {
-    causedWin = board.CheckPlayerWin(player);
+  if (!gameStatus) {
+    played = board.AddCell(row, col, player);
+    if (played) {
+      causedWin = board.CheckPlayerWin(player);
 
-    if (causedWin) {
-      gameStatus = player;
-    } else {
-      if (playerTurn == 1) {
-        playerTurn = 2;
+      if (causedWin) {
+        gameStatus = player;
       } else {
-        playerTurn = 1;
-        ++turnNumber;
+        if (playerTurn == 1) {
+          playerTurn = 2;
+        } else {
+          playerTurn = 1;
+          ++turnNumber;
+        }
       }
     }
   }

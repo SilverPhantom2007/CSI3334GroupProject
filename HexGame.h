@@ -20,10 +20,14 @@ private:
   bool inTestMode;
 
 public:
-  HexGame(int boardSize, bool inTestMode = false);
+  HexGame(int boardSize = 7, bool inTestMode = false);
 
   int GetBoardSize() const;
+  bool SetBoardSize(int boardSize); // returns if successfully sets size: will
+                                    // not set if game running
+
   int GetCurrentPlayer() const;
+  int GetTurnNumber() const;
 
   // -1 = unstarted, 0 = playing, 1 or 2 to indicate winning player
   int GetGameStatus() const;

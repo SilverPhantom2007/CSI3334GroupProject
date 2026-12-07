@@ -22,6 +22,7 @@ public:
   HexBoard(int size);
 
   int GetSize() const;
+  void SetSize(int size);
 
   int GetCellOwner(int row, int col) const;
   bool AddCell(int row, int col, int player);

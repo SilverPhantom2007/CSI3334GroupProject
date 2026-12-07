@@ -12,14 +12,14 @@ int main(int argc, char **argv) {
   const int WIDTH = 1700;
   // FIXME should the window size be bigger?
   HexRenderer renderer;
-  HexTester t;
+  HexTester t("hex_sample_input.txt");
 
   char choice;
   // choose test or normal mode
   cout << "Play in test mode? (y/n)  ";
   cin >> choice;
   if (choice == 'y') {
-    t.test();
+    t.Test();
   } else {
     SDL_Plotter p(HEIGHT, WIDTH);
 
