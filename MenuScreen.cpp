@@ -51,6 +51,7 @@ void MenuScreen::drawWordHex(SDL_Plotter& plotter) {
 // call each function in the appropriate place
 // add a border to the box if desired 
 // maybe box can be gray
+// FIXME drawrect is a member function of hex renderer. 
 void MenuScreen::drawSizeOptions(SDL_Plotter& plotter) {
     int boxWidth = 160;
     int boxHeight = 80;
