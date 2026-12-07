@@ -46,18 +46,19 @@ bool HexBoard::CheckPlayerWin(int player) const {
   bool finalCheck = false;
 
   // this isn't quite right. needs to check starting at a side.
+  // Victor - ok  added GetRow/GetCol to check specifically for specific side
   for (const HexCell &cell : board) {
 
     // Make sure its corresponding player
     if (cell.GetPlayer() == player) {
 
-      if (player == 1) {
+      if (player == 1 && cell.GetRow() == 0) {
         if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
           finalCheck = true;
         }
       }
 
-      if (player == 2) {
+      if (player == 2 && cell.GetCol() == 0) {
         if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
           finalCheck = true;
         }
