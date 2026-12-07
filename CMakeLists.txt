@@ -26,6 +26,8 @@ add_executable(CSI3334GroupProject
         main.cpp
         SDL_Plotter.cpp
         SDL_Plotter.h
+        MenuScreen.cpp
+        MenuScreen.h
 )
 
 # Include the project directory

@@ -173,7 +173,7 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
       int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
       int ycoord = j * (3 * radius / 2) + top;
       color black = {0, 0, 0};
-      color gray = {100, 100, 100};
+      color gray = {200, 200, 200};
 
       DrawHex(plotter, xcoord, ycoord, radius + border, black); // border
       DrawHex(plotter, xcoord, ycoord, radius, gray); // center of hex
