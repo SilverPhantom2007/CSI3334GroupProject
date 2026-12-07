@@ -15,7 +15,7 @@ public:
                  color fillColor);
     void DrawHexBottomLeft(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
-    void DrawHexBottomRight(pSDL_Plotter &plotter, int x, int y, int radius,
+    void DrawHexBottomRight(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
     void DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);

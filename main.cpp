@@ -10,6 +10,7 @@ using namespace std;
 int main(int argc, char **argv) {
   const int HEIGHT = 500;
   const int WIDTH = 1000;
+  // FIXME should the window size be bigger?
   HexRenderer renderer;
   HexTester t;
 
