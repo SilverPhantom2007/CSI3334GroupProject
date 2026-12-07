@@ -70,9 +70,8 @@ bool HexBoard::CheckPlayerWin(int player) const {
   return finalCheck;
 }
 
-bool HexBoard::CheckPlayerWinRecursive(
-    int player, const HexCell &cell,
-    std::unordered_set<HexCell> *visitedCells) const {
+//For addison, this is all commented out because it's A) partly undone and B) havent stress tested it 
+bool HexBoard::CheckPlayerWinRecursive( int player, const HexCell &cell, std::unordered_set<HexCell> *visitedCells) const {
   return false;
 }
 
