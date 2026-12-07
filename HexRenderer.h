@@ -27,7 +27,6 @@ public:
                   int size,
                   color fillColor);
 
-    // will update soon! -RP
 };
 
 #endif
