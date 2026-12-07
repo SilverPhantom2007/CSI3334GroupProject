@@ -1,11 +1,18 @@
 #include "HexTester.h"
-#include <iostream>
-using namespace std;
+#include "HexGame.h"
+
+HexTester::HexTester(HexGame *game, std::string inFile)
+    : game(game), testInputFile(inFile) {}
 
 void HexTester::test() {
-    int boardSize;
-    cout << "in tester mode" << endl;
-    cin >> boardSize;
+  std::ifstream inFile;
 
-    // TODO: unfinished, continue test function
+  std::cout << "in tester mode" << std::endl;
+  inFile.open(testInputFile);
+
+  if (inFile) {
+    inFile >> boardSize;
+  }
+
+  // TODO: unfinished, continue test function
 }
