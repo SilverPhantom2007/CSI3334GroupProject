@@ -107,13 +107,21 @@ bool HexBoard::CheckPlayerWinRecursive( int player, const HexCell &cell, std::un
     int newRow = cell.getRow() + rowChange[i];
     int newCol = cell.getCol() + colChange[i];
 
-    //Make sure neighbors are within range of board 
+    //Make sure neighbors are within range of board
+    if((newRow >= 0 && newRow < size) && (newCol >= 0 && newCol < size)){
+    
+    // Do Code
+    
+
+    }
+    
     
   }
 
 
 */
-  
+
+  // No wining pair was found. return false.
   return false;
 }
 
