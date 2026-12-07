@@ -72,6 +72,48 @@ bool HexBoard::CheckPlayerWin(int player) const {
 
 //For addison, this is all commented out because it's A) partly undone and B) havent stress tested it 
 bool HexBoard::CheckPlayerWinRecursive( int player, const HexCell &cell, std::unordered_set<HexCell> *visitedCells) const {
+  /*
+  
+  //Check if cell has been visited-
+  if(visitedCells->count(cell) != 0){
+    
+    //Extra return statement allowed because of recursive
+    return false;
+  }
+
+  //Mark cell as visited
+  visitedCells->insert(cell);
+
+  //Check if P1 has reached end
+  if(player == 1 && cell.GetRow() == size - 1){
+    return true
+  }
+
+  //Check if P2 has reached right side
+  if(player == 2 && cell.GetCol() == size - 1){
+    return true;
+  }
+
+  // Now the ugly part.... the 6 sides since it a hexagn
+  // Why these numbers? They represent each side so for example- starting far left
+  //(0,-1), top left:(-1,0), top right: (-1,1), far right:(0,1), bottom left: (1,0), bottom right:(1,-1).
+
+  int rowChange[6] =  {-1, -1, 0, 0, 1, 1};
+  int colChange[6] = {0, 1, -1, -1, 1, 0};
+
+  // Now go through each neighboring cell-
+
+  for(int i = 0; i < 6; i++){
+    int newRow = cell.getRow() + rowChange[i];
+    int newCol = cell.getCol() + colChange[i];
+
+    //Make sure neighbors are within range of board 
+    
+  }
+
+
+*/
+  
   return false;
 }
 
