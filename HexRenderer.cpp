@@ -154,6 +154,7 @@ int HexRenderer::SetHexRadius(int size) {
   else {
     radius = 20;
   }
+  return radius;
 }
 
 void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
