@@ -265,6 +265,7 @@ std::pair<bool,std::pair<int,int>> HexRenderer::CheckCoordMatch(int boardX, int 
       int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
       int ycoord = j * (3 * radius / 2) + top;
       if (CheckHexCoords(xcoord, ycoord, radius, mouseX, mouseY)) {
+        match = true;
         xBoardCoord = i;
         yBoardCoord = j;
       }
