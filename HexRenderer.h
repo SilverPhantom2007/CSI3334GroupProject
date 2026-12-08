@@ -1,6 +1,7 @@
 #ifndef HEX_RENDERER_H_
 #define HEX_RENDERER_H_
 #include "SDL_Plotter.h"
+#include <utility>
 
 class HexRenderer {
 public:
@@ -20,6 +21,7 @@ public:
     void DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
 
+    int SetHexRadius(int size);
     void DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
     void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
 
@@ -27,6 +29,8 @@ public:
                   int size,
                   color fillColor);
 
+    bool CheckHexCoords(int xcoord, int ycoord, int radius, int mouseX, int mouseY);
+    std::pair<bool,std::pair<int,int>> CheckCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY);
 };
 
 #endif

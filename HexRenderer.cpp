@@ -140,6 +140,22 @@ void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int s
    (size - 1) * (3 * radius / 2) + top, radius + border2, red);
 }
 
+int HexRenderer::SetHexRadius(int size) {
+  int radius = 0;
+  if (size <= 7) {
+    radius = 50;
+  }
+  else if (size < 12) {
+    radius = 35;
+  }
+  else if (size < 15) {
+    radius = 30;
+  }
+  else {
+    radius = 20;
+  }
+}
+
 void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   // (x,y) is set as the center of the top left hexagon
   // Board features: individual hexagons (outlined, can be done with two
@@ -147,7 +163,7 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   //      red side and blue side at the top/bottom
   int left = x;
   int top = y;
-  int radius = 0;
+  int radius = SetHexRadius(size);
   int border = 5;
 
   if (size <= 7) {
@@ -171,7 +187,6 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   // draws all the hexagons
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      // radius is a function of size?
       int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
       int ycoord = j * (3 * radius / 2) + top;
       color black = {0, 0, 0};
@@ -186,4 +201,87 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
 void HexRenderer::DrawText(SDL_Plotter &plotter, std::string text, int x,
                            int y,
                            int size, color fillColor) {
+}
+
+bool HexRenderer::CheckHexCoords(int x, int y, int radius, int mouseX, int mouseY) {
+  bool coordFound = false;
+
+  int centerX = x;
+  int topY = y - radius;
+  int bottomY = y + radius;
+  int leftX = static_cast<int>(x - (radius* sqrt(3) / 2));
+  int rightX = static_cast<int>(x + (radius* sqrt(3) / 2));
+  int topMidY = y - radius/2;
+  int bottomMidY = y + radius/2;
+
+  for (int i = leftX; i < rightX; i++) {
+    for (int j = topMidY; j < bottomMidY; j++) {
+        if (i == mouseX && j == mouseY) {
+          coordFound = true;
+        }
+    }
+  } 
+
+  for (int j = topY; j < topMidY; j++) {
+    for (int i = leftX; i < centerX; i++) {
+      if (j >= y - radius + ((x-i) / sqrt(3))) {
+          if (i == mouseX && j == mouseY) {
+            coordFound = true;
+          }
+      }
+    }
+  }
+
+  for (int j = topY; j < topMidY; j++) {
+    for (int i = centerX; i < rightX; i++) {
+      if (j >= y - radius - ((x-i) / sqrt(3))) {
+          if (i == mouseX && j == mouseY) {
+            coordFound = true;
+          }
+      }
+    }
+  }
+
+  for (int j = bottomMidY; j < bottomY; j++) {
+    for (int i = leftX; i < centerX; i++) {
+      if (j <= y + radius - ((x-i) / sqrt(3))) {
+          if (i == mouseX && j == mouseY) {
+            coordFound = true;
+          }
+      }
+    }
+  } 
+
+  for (int j = bottomMidY; j < bottomY; j++) {
+    for (int i = centerX; i < rightX; i++) {
+      if (j <= y + radius + ((x-i) / sqrt(3))) {
+          if (i == mouseX && j == mouseY) {
+            coordFound = true;
+          }
+      }
+    }
+  }
+  return coordFound;
+}
+
+std::pair<bool,std::pair<int,int>> HexRenderer::CheckCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY) {
+  bool match = false;
+  int xBoardCoord = -1;
+  int yBoardCoord = -1;
+  int radius = SetHexRadius(size);
+  int left = boardX;
+  int top = boardY;
+
+  for (int i = 0; i < size; i++) {
+    for (int j = 0; j < size; j++) {
+      int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
+      int ycoord = j * (3 * radius / 2) + top;
+      if (CheckHexCoords(xcoord, ycoord, radius, mouseX, mouseY)) {
+        xBoardCoord = i;
+        yBoardCoord = j;
+      }
+    }
+  }
+
+  return std::pair<bool,std::pair<int,int>> (match,std::pair<int,int>(xBoardCoord,yBoardCoord));
 }
