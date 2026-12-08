@@ -271,6 +271,15 @@ std::pair<bool,std::pair<int,int>> HexRenderer::CheckCoordMatch(int boardX, int 
       }
     }
   }
-
   return std::pair<bool,std::pair<int,int>> (match,std::pair<int,int>(xBoardCoord,yBoardCoord));
 }
+
+// If match.first: 
+// call with match.second
+void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int radius, color fillColor) {
+    int xcoord = (matchCoords.first * radius * sqrt(3)) 
+        + matchCoords.second * radius * (sqrt(3) / 2) + 100;
+    int ycoord = matchCoords.second * (3 * radius / 2) + 100;
+    DrawHex(plotter,xcoord,ycoord,radius,fillColor);
+}
+  
