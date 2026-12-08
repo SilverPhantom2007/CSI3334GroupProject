@@ -166,19 +166,6 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   int radius = SetHexRadius(size);
   int border = 5;
 
-  if (size <= 7) {
-    radius = 50;
-  }
-  else if (size < 12) {
-    radius = 35;
-  }
-  else if (size < 15) {
-    radius = 30;
-  }
-  else {
-    radius = 20;
-  }
-
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
 
