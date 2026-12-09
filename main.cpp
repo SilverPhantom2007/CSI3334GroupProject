@@ -60,6 +60,8 @@ int main(int argc, char **argv) {
 
     p.clear();
     // renderer.DrawRect(p, 0, 0, WIDTH, HEIGHT, {255, 255, 255});
+    // Fixed! - victor
+    renderer.DrawRect(p, WIDTH / 2, HEIGHT / 2,WIDTH, HEIGHT, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
 
     // -TIMER CODE-
