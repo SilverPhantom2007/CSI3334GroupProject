@@ -89,15 +89,21 @@ int main(int argc, char **argv) {
             renderer.OnPlayerClickHex(p, currentPlayer,BOARDX, BOARDY,boardSize, click.x, click.y);
         	     // Check if like... any player has won
         	     int winner = game.GetGameStatus();
-            
+
         	     // Check if red 
         	     if (winner == 1) {
-        	         cout << "RED WINS!" << endl;
+        	       p.initSound("WinSound.wav");
+        	       p.playSound("WinSound.wav");
+
+        	       cout << "RED WINS!" << endl;
         	     }
 
         	     // else then blue
         	     else if (winner == 2) {
-        	         cout << "BLUE WINS!" << endl;
+        	       p.initSound("WinSound.wav");
+        	       p.playSound("WinSound.wav");
+
+        	       cout << "BLUE WINS!" << endl;
         	     }
           }
         }
