@@ -39,7 +39,7 @@ int main(int argc, char **argv) {
   } else {
     // GRAPHICAL MODE
     SDL_Plotter p(HEIGHT, WIDTH);
-    HexGame game;
+    HexGame game(11);
 
     // test sound
     p.initSound("GoodDesign.wav");
@@ -53,6 +53,9 @@ int main(int argc, char **argv) {
     // -TIMER CODE-
     time(&startTime);
 
+    // FIX
+    game.StartGame();
+
     while (!p.getQuit()) {
       p.update();
       if (p.kbhit()) {
@@ -61,10 +64,18 @@ int main(int argc, char **argv) {
 
       while (p.mouseClick()) {
         const point click = p.getMouseClick();
-        std::pair<bool, std::pair<int, int>> match;
-        player += 1;
-        renderer.OnPlayerClick(p, player % 2, BOARDX, BOARDY, boardSize,
-                               click.x, click.y);
+        std::pair<bool, std::pair<int, int>> match =
+            renderer.CheckHexBoardCoordMatch(
+                BOARDX, BOARDY, game.GetBoardSize(), click.x, click.y);
+        if (match.first) {
+          int currentPlayer = game.GetCurrentPlayer();
+          bool moveAccepted = game.PlayMove(match.second.second,
+                                            match.second.first, currentPlayer);
+          if (moveAccepted) {
+            renderer.OnPlayerClick(p, currentPlayer, BOARDX, BOARDY, boardSize,
+                                   click.x, click.y);
+          }
+        }
       }
 
       // -TIMER CODE-
