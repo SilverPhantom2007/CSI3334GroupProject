@@ -13,6 +13,7 @@
 #include "HexTester.h"
 #include "MenuScreen.h"
 #include <cmath>
+#include <cstring>
 #include <ctime>
 #include <iostream>
 
@@ -37,14 +38,15 @@ int main(int argc, char **argv) {
   HexRenderer renderer;
   MenuScreen m;
 
-  HexTester t("hex_sample_input_4.txt");
+  bool inTestMode = false;
+  string testInputFile;
 
-  char choice;
-  // choose test or normal mode
-  cout << "Play in test mode? (y/n)\n";
-  cin >> choice;
-  if (choice == 'y') {
+  if (argc == 3 && strcmp(argv[1], "--test") == 0) {
     // TEST MODE
+    inTestMode = true;
+    testInputFile = argv[2];
+
+    HexTester t(testInputFile);
     t.Test();
   } else {
     // GRAPHICAL MODE
@@ -151,14 +153,6 @@ int main(int argc, char **argv) {
           }
         }
       }
-
-      // -TIMER CODE-
-      /*time_t currentTime;
-      time(&currentTime);
-      if (currentTime - startTime >= INTERVAL) {
-        // update the current player
-        startTime = currentTime;
-      }*/
 
       p.update();
     }
