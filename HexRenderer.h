@@ -145,23 +145,24 @@ public:
   void OnPlayerClickHex(SDL_Plotter &plotter, int player, int boardX,
                         int boardY, int size, int mouseX, int mouseY);
 
-    /*
-    Description: Checks if a given point (mouseX,mouseY) falls within a rectangle
-      at (xcoord,ycoord) with a given width and height. True is returned if the 
-      point does fall within the range, false otherwise. 
-    */
-    bool CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX, int mouseY);
+  /*
+  Description: Checks if a given point (mouseX,mouseY) falls within a rectangle
+    at (xcoord,ycoord) with a given width and height. True is returned if the 
+    point does fall within the range, false otherwise. 
+  */
+  bool CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX, int mouseY);
 
-    /*
-    Description: Checks to see if a mouse click (mouseX,mouseY) was in any of the
-      rectangles on the menu screen. If if was, the appropriate board size is set 
-      according to the user's choice and returned as an int.
-    */
-    int MenuScreenClick(SDL_Plotter& plotter, int mouseX, int mouseY);
-    void RenderCorrectBoard(SDL_Plotter& plotter, std::pair<int,int>
-  matchCoords,
-  int radius, color fillColor);
-    void DrawCircle(SDL_Plotter &plotter, int x, int y,
+  /*
+  Description: Checks to see if a mouse click (mouseX,mouseY) was in any of the
+    rectangles on the menu screen. If if was, the appropriate board size is set 
+    according to the user's choice and returned as an int.
+  */
+  int MenuScreenClick(SDL_Plotter& plotter, int mouseX, int mouseY);
+  void RenderCorrectBoard(SDL_Plotter& plotter, std::pair<int,int>
+      matchCoords,
+      int radius, color fillColor);
+  
+  void DrawCircle(SDL_Plotter &plotter, int x, int y,
                     int radius, color fillColor);
 
   void DrawTrafficLight(SDL_Plotter &plotter, double remainingTime,
