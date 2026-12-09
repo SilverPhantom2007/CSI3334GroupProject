@@ -24,7 +24,7 @@ public:
                  color fillColor);
 
     int SetHexRadius(int size);
-    void DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
+    void DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
     void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
 
     void DrawText(SDL_Plotter &plotter, std::string text, int x, int y,
