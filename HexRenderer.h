@@ -167,7 +167,7 @@ public:
                           int mouseY);
 
     /*
-    * description: CPlots a hexagon with a specified color given the board dimensions
+    * description: Plots a hexagon with a specified color given the board dimensions
     and the board coordinates of the hex.
   from board to pixel (screen) coordinates.
    * return: void
@@ -190,7 +190,7 @@ public:
   bool CheckPointColor(SDL_Plotter &plotter, int mouseX, int mouseY);
 
  /*
- * description: COn player click, calls CheckHexBoardCoordMatch to get the nearest
+ * description: On player click, calls CheckHexBoardCoordMatch to get the nearest
     hex board coordinates. CheckPointColor is called on the point as well. If
   both are true, PlotOnNearestHexCell is called with color based on the player.
    * return: void
@@ -201,7 +201,9 @@ public:
                         int boardY, int size, int mouseX, int mouseY);
 
  /*
- * description: checks whether rectangle coordinates are valid
+ * description: Checks if a given point (mouseX,mouseY) falls within a 
+    rectangle at (xcoord,ycoord) with a given width and height. True is
+    returned if the point does fall within the range, false otherwise
    * return: bool
    * precondition: xcoord, ycoord, width, height, mouseX, mouseY
    * postcondition: checks whether rectangle coordinates are valid
@@ -210,7 +212,10 @@ public:
                        int mouseX, int mouseY);
 
  /*
-* description: takes you from menu screen to game when clicking button
+* description: Calls CheckRectCoords for each board size option on the 
+    menu screen and sets boardSize according to the user's choice. If
+    the selection is not within any of the boxes, boardSize is set to 0.
+    Board size is returned.
   * return: int
   * precondition: xcoord, ycoord, width, height, mouseX, mouseY
   * postcondition: screen is changed if valid button is clicked
@@ -218,6 +223,7 @@ public:
   int MenuScreenClick(SDL_Plotter &plotter, int mouseX, int mouseY);
 
  /*
+ WHERE IS THIS FUNCTION
 * description: renders the board
   * return: void
   * precondition: plotter, matchCoords, radius, and fillColor are valid
@@ -227,9 +233,10 @@ public:
                           int radius, color fillColor);
 
  /*
- * description: draws a circle
+ * description: draws a circle with center (x,y) and a given radius
+  and color.
   * return: void
-  * precondition: plotter,e x, y, radius, and fillColor are valid
+  * precondition: plotter, x, y, radius, and fillColor are valid
   * postcondition: a circle is drawn!
  */
   void DrawCircle(SDL_Plotter &plotter, int x, int y, int radius,
