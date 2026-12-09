@@ -72,8 +72,8 @@ int main(int argc, char **argv) {
           bool moveAccepted = game.PlayMove(match.second.second,
                                             match.second.first, currentPlayer);
           if (moveAccepted) {
-            renderer.OnPlayerClick(p, currentPlayer, BOARDX, BOARDY, boardSize,
-                                   click.x, click.y);
+            renderer.OnPlayerClickHex(p, currentPlayer, BOARDX, BOARDY,
+                                      boardSize, click.x, click.y);
           }
         }
       }

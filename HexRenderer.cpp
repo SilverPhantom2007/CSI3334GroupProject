@@ -313,8 +313,9 @@ bool HexRenderer::CheckPointColor(SDL_Plotter &plotter, int mouseX,
   return match;
 }
 
-void HexRenderer::OnPlayerClick(SDL_Plotter &plotter, int player, int boardX,
-                                int boardY, int size, int mouseX, int mouseY) {
+void HexRenderer::OnPlayerClickHex(SDL_Plotter &plotter, int player, int boardX,
+                                   int boardY, int size, int mouseX,
+                                   int mouseY) {
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
   color gray = {100, 100, 100};
