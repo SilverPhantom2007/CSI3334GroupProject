@@ -3,6 +3,7 @@
 #include "HexTester.h"
 #include "MenuScreen.h"
 #include <cmath>
+#include <ctime>
 #include <iostream>
 
 #include "SDL_Plotter.h"
@@ -20,7 +21,7 @@ int main(int argc, char **argv) {
   // -TIMER CODE-
   const int INTERVAL = 30000; // timer temporarily lasts for 30 seconds, must
                               // make function to choose between different times
-  unsigned int startTime;
+  time_t startTime;
 
   int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
@@ -38,6 +39,7 @@ int main(int argc, char **argv) {
   } else {
     // GRAPHICAL MODE
     SDL_Plotter p(HEIGHT, WIDTH);
+    HexGame game;
 
     // test sound
     p.initSound("GoodDesign.wav");
@@ -49,7 +51,7 @@ int main(int argc, char **argv) {
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
 
     // -TIMER CODE-
-    startTime = SDL_GetTicks();
+    time(&startTime);
 
     while (!p.getQuit()) {
       p.update();
@@ -66,7 +68,8 @@ int main(int argc, char **argv) {
       }
 
       // -TIMER CODE-
-      unsigned int currentTime = SDL_GetTicks();
+      time_t currentTime;
+      time(&currentTime);
       if (currentTime - startTime >= INTERVAL) {
         // update the current player
         startTime = currentTime;
