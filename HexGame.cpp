@@ -1,3 +1,13 @@
+/*
+ * Author: Teal Team Six
+ * Assignment Title: Hex Game Group Project
+ * Assignment Description: Implement the game of Hex using knowledge of data
+    structures as gained from the course and displaying a GUI with SDL_Plotter
+ * Due Date: 12/09/26
+ * Date Created: 11/09/26
+ * Date Last Modified: 12/09/26
+ */
+
 #include "HexGame.h"
 #include "HexBoard.h"
 
