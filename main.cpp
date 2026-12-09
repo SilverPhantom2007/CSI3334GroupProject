@@ -15,7 +15,7 @@ int main(int argc, char **argv) {
   const int WIDTH = 1650;
   const int BOARDX = 100;
   const int BOARDY = 100;
-  int boardSize = 11;
+  int boardSize = 0;
   bool flag = false;
 
   // -TIMER CODE-
@@ -45,9 +45,19 @@ int main(int argc, char **argv) {
     p.initSound("GoodDesign.wav");
     p.playSound("GoodDesign.wav");
 
+    bool exitMenu = false;
     m.drawFullMenuScreen(renderer, p);
+    while (!exitMenu) {
+      if (p.mouseClick()) {
+        const point menuClick = p.getMouseClick();
+        boardSize = renderer.MenuScreenClick(p, menuClick.x, menuClick.y);
+        if (boardSize != 0) {
+          exitMenu = true;
+        }
+      }
+    }
 
-    renderer.DrawRect(p, 0, 0, 2000, 1000, {255, 255, 255});
+    renderer.DrawRect(p, 0, 0, WIDTH, HEIGHT, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
 
     // -TIMER CODE-
