@@ -86,8 +86,19 @@ int main(int argc, char **argv) {
           bool moveAccepted = game.PlayMove(match.second.second,
                                             match.second.first, currentPlayer);
           if (moveAccepted) {
-            renderer.OnPlayerClickHex(p, currentPlayer, BOARDX, BOARDY,
-                                      boardSize, click.x, click.y);
+            renderer.OnPlayerClickHex(p, currentPlayer,BOARDX, BOARDY,boardSize, click.x, click.y);
+        	     // Check if like... any player has won
+        	     int winner = game.GetGameStatus();
+            
+        	     // Check if red 
+        	     if (winner == 1) {
+        	         cout << "RED WINS!" << endl;
+        	     }
+
+        	     // else then blue
+        	     else if (winner == 2) {
+        	         cout << "BLUE WINS!" << endl;
+        	     }
           }
         }
       }
