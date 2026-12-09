@@ -105,7 +105,8 @@ int main(int argc, char **argv) {
               p.playSound("WinSound.wav");
 
               renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100,
-                                color(255, 0, 0));
+                                {158, 17, 17});
+  ;
               cout << "RED WINS!" << endl;
             }
 
@@ -115,7 +116,7 @@ int main(int argc, char **argv) {
               p.playSound("WinSound.wav");
 
               renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100,
-                                color(0, 0, 255));
+                                {17, 64, 158});
               cout << "BLUE WINS!" << endl;
             }
           }
