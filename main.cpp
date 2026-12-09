@@ -19,9 +19,11 @@ int main(int argc, char **argv) {
   bool flag = false;
 
   // -TIMER CODE-
-  const int INTERVAL = 30000; // timer temporarily lasts for 30 seconds, must
-                              // make function to choose between different times
+  const int INTERVAL = 10; // timer temporarily lasts for 30 seconds, must
+                           // make function to choose between different times
+  double remainingTime = INTERVAL;
   time_t startTime;
+  time_t currentTime;
 
   int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
@@ -66,12 +68,30 @@ int main(int argc, char **argv) {
 
     // -TIMER CODE-
     time(&startTime);
+    renderer.DrawTrafficLight(p, INTERVAL, INTERVAL);
 
     game.SetBoardSize(boardSize);
     game.StartGame();
 
     while (!p.getQuit()) {
-      p.update();
+      if (game.GetGameStatus() == 0) {
+        // curretn
+        time(&currentTime);
+
+        // remaining time
+        remainingTime = INTERVAL - difftime(currentTime, startTime);
+
+        // no negative time
+        if (remainingTime <= 0) {
+          game.ForfeitTurn();
+          time(&startTime);
+        }
+
+        // Update light
+        renderer.DrawTrafficLight(p, remainingTime, INTERVAL);
+      }
+
+      // p.update();
       if (p.kbhit()) {
         if (p.getKey() == 'r') {
           game.ResetGame();
@@ -91,6 +111,7 @@ int main(int argc, char **argv) {
           bool moveAccepted = game.PlayMove(match.second.second,
                                             match.second.first, currentPlayer);
           if (moveAccepted) {
+            time(&startTime);
             renderer.OnPlayerClickHex(p, currentPlayer, BOARDX, BOARDY,
                                       boardSize, click.x, click.y);
 
@@ -106,7 +127,7 @@ int main(int argc, char **argv) {
 
               renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100,
                                 {158, 17, 17});
-  ;
+              ;
               cout << "RED WINS!" << endl;
             }
 
@@ -124,12 +145,12 @@ int main(int argc, char **argv) {
       }
 
       // -TIMER CODE-
-      time_t currentTime;
+      /*time_t currentTime;
       time(&currentTime);
       if (currentTime - startTime >= INTERVAL) {
         // update the current player
         startTime = currentTime;
-      }
+      }*/
 
       p.update();
     }
