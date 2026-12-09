@@ -57,7 +57,7 @@ void HexTester::Test() {
 
       ++moveCounter;
     }
-
+    inFile.close();
   } else {
     std::cerr << "ERROR: Test file not open!" << std::endl;
   }
