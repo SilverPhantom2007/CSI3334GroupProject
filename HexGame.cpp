@@ -42,6 +42,8 @@ bool HexGame::PlayMove(int row, int col, int player) {
 
       if (causedWin) {
         gameStatus = player;
+          
+        playerTurn = 0;
       } else {
         if (playerTurn == 1) {
           playerTurn = 2;
