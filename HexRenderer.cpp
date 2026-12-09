@@ -158,10 +158,6 @@ int HexRenderer::SetHexRadius(int size) {
 }
 
 void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
-  // (x,y) is set as the center of the top left hexagon
-  // Board features: individual hexagons (outlined, can be done with two
-  // overlapping hexagons),
-  //      red side and blue side at the top/bottom
   int left = x;
   int top = y;
   int radius = SetHexRadius(size);
@@ -252,7 +248,7 @@ bool HexRenderer::CheckHexCoords(int x, int y, int radius, int mouseX, int mouse
   return coordFound;
 }
 
-std::pair<bool,std::pair<int,int>> HexRenderer::CheckCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY) {
+std::pair<bool,std::pair<int,int>> HexRenderer::CheckHexBoardCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY) {
   bool match = false;
   int xBoardCoord = -1;
   int yBoardCoord = -1;
@@ -282,4 +278,23 @@ void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> 
     int ycoord = matchCoords.second * (3 * radius / 2) + 100;
     DrawHex(plotter,xcoord,ycoord,radius,fillColor);
 }
+
+void HexRenderer::OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, int boardY, int size, int mouseX, int mouseY) {
+  color red = {158, 17, 17};
+  color blue = {17, 64, 158};
+  color fillColor = {0,0,0};
+  // this can be fixed to be better
+  if (player == 0) {
+    fillColor = red;
+  }
+  else if (player == 1) {
+    fillColor = blue;
+  }
+  std::pair<bool,std::pair<int,int>> match = CheckHexBoardCoordMatch(boardX,boardY,size,mouseX,mouseY);
+  if (match.first) {// && checkPointColor == grayColor) { // will update later
+    PlotOnNearestHexCell(plotter,match.second,SetHexRadius(size),fillColor);
+  }
+
+}
+
   
