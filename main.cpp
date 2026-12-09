@@ -2,8 +2,8 @@
 #include "HexRenderer.h"
 #include "HexTester.h"
 #include "MenuScreen.h"
-#include <iostream>
 #include <cmath>
+#include <iostream>
 
 #include "SDL_Plotter.h"
 
@@ -18,14 +18,15 @@ int main(int argc, char **argv) {
   bool flag = false;
 
   // -TIMER CODE-
-  const int INTERVAL = 30000; // timer temporarily lasts for 30 seconds, must make function to choose between different times
+  const int INTERVAL = 30000; // timer temporarily lasts for 30 seconds, must
+                              // make function to choose between different times
   unsigned int startTime;
 
   int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
   MenuScreen m;
 
-  HexTester t("hex_sample_input.txt");
+  HexTester t("hex_sample_input_4.txt");
 
   char choice;
   // choose test or normal mode
@@ -58,20 +59,20 @@ int main(int argc, char **argv) {
 
       while (p.mouseClick()) {
         const point click = p.getMouseClick();
-        std::pair<bool,std::pair<int,int>> match;
+        std::pair<bool, std::pair<int, int>> match;
         player += 1;
-        renderer.OnPlayerClick(p, player % 2, BOARDX, BOARDY, boardSize, click
-          .x, click.y);
+        renderer.OnPlayerClick(p, player % 2, BOARDX, BOARDY, boardSize,
+                               click.x, click.y);
       }
 
       // -TIMER CODE-
       unsigned int currentTime = SDL_GetTicks();
-      if(currentTime - startTime >= INTERVAL){
+      if (currentTime - startTime >= INTERVAL) {
         // update the current player
         startTime = currentTime;
       }
 
-        p.update();
+      p.update();
     }
   }
 
