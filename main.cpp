@@ -39,7 +39,7 @@ int main(int argc, char **argv) {
   } else {
     // GRAPHICAL MODE
     SDL_Plotter p(HEIGHT, WIDTH);
-    HexGame game(11);
+    HexGame game;
 
     // test sound
     p.initSound("GoodDesign.wav");
@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
     // -TIMER CODE-
     time(&startTime);
 
-    // FIX
+    game.SetBoardSize(boardSize);
     game.StartGame();
 
     while (!p.getQuit()) {
