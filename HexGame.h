@@ -39,6 +39,8 @@ public:
   // placed. Also updates gameStatus if it caused a win
   bool PlayMove(int row, int col, int player);
 
+  void ForfeitTurn();
+
   void ResetGame();
 
   std::string HashGameState() const;

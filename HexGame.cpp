@@ -42,7 +42,7 @@ bool HexGame::PlayMove(int row, int col, int player) {
 
       if (causedWin) {
         gameStatus = player;
-          
+
         playerTurn = 0;
       } else {
         if (playerTurn == 1) {
@@ -56,6 +56,17 @@ bool HexGame::PlayMove(int row, int col, int player) {
   }
 
   return played;
+}
+
+void HexGame::ForfeitTurn() {
+  if (!gameStatus) {
+    if (playerTurn == 1) {
+      playerTurn = 2;
+    } else {
+      playerTurn = 1;
+      ++turnNumber;
+    }
+  }
 }
 
 void HexGame::ResetGame() {
