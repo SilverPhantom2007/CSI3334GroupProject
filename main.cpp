@@ -61,7 +61,7 @@ int main(int argc, char **argv) {
     p.clear();
     // renderer.DrawRect(p, 0, 0, WIDTH, HEIGHT, {255, 255, 255});
     // Fixed! - victor
-    renderer.DrawRect(p, WIDTH / 2, HEIGHT / 2,WIDTH, HEIGHT, {255, 255, 255});
+    renderer.DrawRect(p, WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
 
     // -TIMER CODE-
@@ -70,7 +70,7 @@ int main(int argc, char **argv) {
     game.SetBoardSize(boardSize);
     game.StartGame();
 
-    while (!p.getQuit()) {
+    while (game.GetGameStatus() == 0 && !p.getQuit()) {
       p.update();
       if (p.kbhit()) {
         p.getKey();
@@ -118,6 +118,27 @@ int main(int argc, char **argv) {
       }
 
       p.update();
+    }
+
+    if (game.GetGameStatus() > 0) {
+      p.initSound("WinSound.wav");
+      p.playSound("WinSound.wav");
+
+      color winColor;
+      if (game.GetGameStatus() == 1) {
+        winColor = color(255, 0, 0);
+      } else if (game.GetGameStatus() == 2) {
+        winColor = color(0, 0, 255);
+      }
+
+      renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100, winColor);
+
+      while (!p.getQuit()) {
+        p.update();
+        if (p.kbhit()) {
+          p.getKey();
+        }
+      }
     }
   }
 
