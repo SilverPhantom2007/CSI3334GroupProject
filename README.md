@@ -17,9 +17,10 @@ We don't have a Mac to test on so we are unsure what the compilation command wou
 <pre>g++ -std=c++11 main.cpp SDL_Plotter.cpp HexBoard.cpp HexCell.cpp HexRenderer.cpp HexGame.cpp HexTester.cpp MenuScreen.cpp $(pkg-config --cflags --libs sdl3 sdl3-mixer) -o plotter_project.o</pre>
 
 ## Instructions for running the graphical game
-
+Simply compile and run!
 ## Instructions for running the test mode
-
+Compile and run with CLI flag "--test" and the name of the test input file. Like so:
+<pre>./plotter_project.o --test hex_sample_input_1.txt</pre>
 ## Description of all input controls
 
 ## Description of known limitations
