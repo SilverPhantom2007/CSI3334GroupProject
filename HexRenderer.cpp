@@ -97,7 +97,7 @@ void HexRenderer::DrawHex(SDL_Plotter& plotter, int x, int y, int radius, color 
     DrawHexBottomRight(plotter,x,y,radius,fillColor);
 }
 
-void HexRenderer::DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size, int radius) {
+void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius) {
   int borderBig = 20;
   if (radius <= 30) {
     borderBig = 15;
@@ -171,7 +171,7 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
 
-  DrawBoardBigBorder(plotter,left,top,size,radius);
+  DrawBoardBorder(plotter,left,top,size,radius);
 
   // draws all the hexagons
   for (int i = 0; i < size; i++) {
@@ -280,6 +280,7 @@ std::pair<bool,std::pair<int,int>> HexRenderer::CheckHexBoardCoordMatch(int boar
 // If match.first: 
 // call with match.second
 void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor) {
+
     std::pair<int,int> coords = GetCoords(matchCoords.first,matchCoords.second,boardX,boardY,radius);
     int xcoord = coords.first;
     int ycoord = coords.second;

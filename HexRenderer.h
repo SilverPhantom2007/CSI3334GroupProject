@@ -24,7 +24,7 @@ public:
                  color fillColor);
 
     int SetHexRadius(int size);
-    void DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
+    void DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
     void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
 
     void DrawText(SDL_Plotter &plotter, std::string text, int x, int y,
@@ -36,6 +36,12 @@ public:
     std::pair<bool,std::pair<int,int>> CheckHexBoardCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY);
     void PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor);
     void OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, int boardY, int size, int mouseX, int mouseY);
+    int MenuOnPlayerClick(SDL_Plotter& plotter, int x, int y);
+
+
+    void RenderCorrectBoard(SDL_Plotter& plotter, std::pair<int,int>
+  matchCoords,
+  int radius, color fillColor);
 };
 
 #endif
