@@ -21,8 +21,16 @@ private:
   std::string testInputFile;
 
 public:
+  // Constructor
   HexTester(std::string inFile);
 
+  /*
+   * description: opens the test file and runs through the game, then outputs
+                  result to cout
+   * return: void
+   * precondition: test file must have valid syntax
+   * postcondition: test file has been read, output has been output to cout
+   */
   void Test();
 };
 

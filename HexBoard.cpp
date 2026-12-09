@@ -12,20 +12,12 @@
 #include "HexCell.h"
 #include <unordered_set>
 
-// Notes from Victor
-// Anything that has "good!" over it, means that its... good
-// However dont be afraid to change or further verify just in case! :)
-
-// Good!
 HexBoard::HexBoard(int size) : size(size) {}
 
-// Good!
 int HexBoard::GetSize() const { return size; }
 
-// Good!
 void HexBoard::SetSize(int size) { this->size = size; }
 
-// Good!
 int HexBoard::GetCellOwner(int row, int col) const {
   int owner = 0;
 
@@ -39,7 +31,6 @@ int HexBoard::GetCellOwner(int row, int col) const {
   return owner;
 }
 
-// Good!
 bool HexBoard::AddCell(int row, int col, int player) {
   bool added = false;
 
@@ -55,7 +46,6 @@ bool HexBoard::AddCell(int row, int col, int player) {
   return added;
 }
 
-// done!
 bool HexBoard::CheckPlayerWin(int player) const {
 
   std::unordered_set<HexCell> visitedCells;
