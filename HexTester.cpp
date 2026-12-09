@@ -23,8 +23,7 @@ void HexTester::Test() {
     game.SetBoardSize(boardSize);
     game.StartGame();
 
-    while (inFile) {
-      inFile >> player >> row >> col;
+    while (inFile>> player>>row>>col) {
       // std::cout << player << ' ' << row << ' ' << col << std::endl;
 
       if (player == game.GetCurrentPlayer()) {
