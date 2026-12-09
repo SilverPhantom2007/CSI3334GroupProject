@@ -27,15 +27,13 @@ int main(int argc, char **argv) {
   const int BOARDY = 200;
   int boardSize = 0;
   bool flag = false;
-  
+
   // -TIMER CODE-
-  const int INTERVAL = 10; // timer temporarily lasts for 30 seconds, must
-                           // make function to choose between different times
+  const int INTERVAL = 10;
   double remainingTime = INTERVAL;
   time_t startTime;
   time_t currentTime;
 
-  int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
   MenuScreen m;
 
