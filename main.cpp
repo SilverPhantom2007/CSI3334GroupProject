@@ -15,6 +15,7 @@ int main(int argc, char **argv) {
   const int BOARDX = 100;
   const int BOARDY = 100;
   int boardSize = 11;
+  bool flag = false;
 
   int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
@@ -37,11 +38,13 @@ int main(int argc, char **argv) {
     p.initSound("GoodDesign.wav");
     p.playSound("GoodDesign.wav");
 
-    //m.drawFullMenuScreen(p);
+    m.drawFullMenuScreen(p);
 
-    p.update();
-
+    renderer.DrawRect(p, 0, 0, 2000, 1000, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
+
+
+
 
     while (!p.getQuit()) {
       p.update();

@@ -347,13 +347,13 @@ bool CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX, 
  int MenuScreenClick(SDL_Plotter& plotter, int mouseX, int mouseY) {
   int boardSize = 0;
 
-  if CheckRectCoords() {
+  if (CheckRectCoords(650, 700, 160, 80, mouseX, mouseY)) {
     boardSize = 7;
   }
-  else if CheckRectCoords() {
+  else if (CheckRectCoords(830, 700, 160, 80, mouseX, mouseY)) {
     boardSize = 9;
   }
-  else if CheckRectCoords() {
+  else if (CheckRectCoords(1010, 700, 160, 80, mouseX, mouseY)) {
     boardSize = 11;
   }
 
