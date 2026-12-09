@@ -1,3 +1,13 @@
+/*
+ * Author: Teal Team Six
+ * Assignment Title: Hex Game Group Project
+ * Assignment Description: Implement the game of Hex using knowledge of data
+    structures as gained from the course and displaying a GUI with SDL_Plotter
+ * Due Date: 12/09/26
+ * Date Created: 11/09/26
+ * Date Last Modified: 12/09/26
+ */
+
 #include "HexGame.h"
 #include "HexRenderer.h"
 #include "HexTester.h"
@@ -13,8 +23,8 @@ using namespace std;
 int main(int argc, char **argv) {
   const int HEIGHT = 900;
   const int WIDTH = 1650;
-  const int BOARDX = 100;
-  const int BOARDY = 100;
+  const int BOARDX = 400;
+  const int BOARDY = 200;
   int boardSize = 0;
   bool flag = false;
 
@@ -25,7 +35,6 @@ int main(int argc, char **argv) {
   time_t startTime;
   time_t currentTime;
 
-  int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
   MenuScreen m;
 

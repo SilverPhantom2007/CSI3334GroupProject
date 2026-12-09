@@ -1,10 +1,18 @@
+/*
+ * Author: Teal Team Six
+ * Assignment Title: Hex Game Group Project
+ * Assignment Description: Implement the game of Hex using knowledge of data
+    structures as gained from the course and displaying a GUI with SDL_Plotter
+ * Due Date: 12/09/26
+ * Date Created: 11/09/26
+ * Date Last Modified: 12/09/26
+ */
+
 #include "HexRenderer.h"
 #include <cmath>
-#include <iostream>
-#include <string>
 
 void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
-    int height, color fillColor) {
+                           int height, color fillColor) {
   int left = x - (width / 2);
   int right = x + (width / 2);
   int top = y - (height / 2);
@@ -17,7 +25,7 @@ void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
 }
 
 void HexRenderer::DrawHexCenter(SDL_Plotter &plotter, int x, int y, int radius,
-    color fillColor) {
+                                color fillColor) {
   int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
   int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
   int topMidY = y - radius / 2;
@@ -30,7 +38,7 @@ void HexRenderer::DrawHexCenter(SDL_Plotter &plotter, int x, int y, int radius,
 }
 
 void HexRenderer::DrawHexTopLeft(SDL_Plotter &plotter, int x, int y, int radius,
-    color fillColor) {
+                                 color fillColor) {
   int centerX = x;
   int topY = y - radius;
   int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
@@ -46,7 +54,7 @@ void HexRenderer::DrawHexTopLeft(SDL_Plotter &plotter, int x, int y, int radius,
 }
 
 void HexRenderer::DrawHexTopRight(SDL_Plotter &plotter, int x, int y,
-    int radius, color fillColor) {
+                                  int radius, color fillColor) {
   int centerX = x;
   int topY = y - radius;
   int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
@@ -62,7 +70,7 @@ void HexRenderer::DrawHexTopRight(SDL_Plotter &plotter, int x, int y,
 }
 
 void HexRenderer::DrawHexBottomLeft(SDL_Plotter &plotter, int x, int y,
-    int radius, color fillColor) {
+                                    int radius, color fillColor) {
   int centerX = x;
   int bottomY = y + radius;
   int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
@@ -78,7 +86,7 @@ void HexRenderer::DrawHexBottomLeft(SDL_Plotter &plotter, int x, int y,
 }
 
 void HexRenderer::DrawHexBottomRight(SDL_Plotter &plotter, int x, int y,
-    int radius, color fillColor) {
+                                     int radius, color fillColor) {
   int centerX = x;
   int bottomY = y + radius;
   int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
@@ -93,7 +101,7 @@ void HexRenderer::DrawHexBottomRight(SDL_Plotter &plotter, int x, int y,
 }
 
 void HexRenderer::DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
-     color fillColor) {
+                          color fillColor) {
   DrawHexCenter(plotter, x, y, radius, fillColor);
   DrawHexTopLeft(plotter, x, y, radius, fillColor);
   DrawHexTopRight(plotter, x, y, radius, fillColor);
@@ -116,7 +124,7 @@ int HexRenderer::SetHexRadius(int size) {
 }
 
 void HexRenderer::DrawBoardBigBorder(SDL_Plotter &plotter, int left, int top,
-    int size) {
+                                     int size) {
   int radius = SetHexRadius(size);
   int borderBig = 20;
   if (radius <= 30) {
@@ -192,11 +200,11 @@ void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
 }
 
 std::pair<int, int> HexRenderer::GetCoords(int i, int j, int left, int top,
-    int radius) {
+                                           int radius) {
 
   std::pair<int, int> coords;
   coords.first = i * (radius * sqrt(3) + border) +
-                 j * (radius * sqrt(3) / 2 + border / 2) + left;
+                 j * ((radius * sqrt(3) + border) / 2) + left;
   coords.second = j * (3 * radius / 2 + border) + top;
   return coords;
 }
@@ -338,8 +346,8 @@ void HexRenderer::OnPlayerClickHex(SDL_Plotter &plotter, int player, int boardX,
   }
 }
 
-bool HexRenderer::CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX,
-                     int mouseY) {
+bool HexRenderer::CheckRectCoords(int xcoord, int ycoord, int width, int height,
+                                  int mouseX, int mouseY) {
   bool coordFound = false;
   int left = xcoord - (width / 2);
   int right = xcoord + (width / 2);
@@ -369,95 +377,93 @@ int HexRenderer::MenuScreenClick(SDL_Plotter &plotter, int mouseX, int mouseY) {
   return boardSize;
 }
 
-void HexRenderer::DrawCircle(SDL_Plotter &plotter,int x, int y,int radius, color fillColor) {
+void HexRenderer::DrawCircle(SDL_Plotter &plotter, int x, int y, int radius,
+                             color fillColor) {
 
-    // circle boundary
-    int left = x - radius;
-    int right = x + radius;
-    int top = y - radius;
-    int bottom = y + radius;
+  // circle boundary
+  int left = x - radius;
+  int right = x + radius;
+  int top = y - radius;
+  int bottom = y + radius;
 
-    // iterate thriough pixel
-    for (int i = left; i <= right; i++) {
+  // iterate thriough pixel
+  for (int i = left; i <= right; i++) {
 
-        for (int j = top; j <= bottom; j++) {
+    for (int j = top; j <= bottom; j++) {
 
-            int xDistance = i - x;
-            int yDistance = j - y;
+      int xDistance = i - x;
+      int yDistance = j - y;
 
-            // checks if pixels are in circle... so its a circle
-            if (xDistance * xDistance +
-                yDistance * yDistance <= radius * radius) {
+      // checks if pixels are in circle... so its a circle
+      if (xDistance * xDistance + yDistance * yDistance <= radius * radius) {
 
-                // Make sure the pixel is within the window(unsure if needed)
-                if (i >= 0 && i < plotter.getCol() &&
-                    j >= 0 && j < plotter.getRow()) {
+        // Make sure the pixel is within the window(unsure if needed)
+        if (i >= 0 && i < plotter.getCol() && j >= 0 && j < plotter.getRow()) {
 
-                    plotter.plotPixel(i, j, fillColor);
-                }
-            }
+          plotter.plotPixel(i, j, fillColor);
         }
+      }
     }
+  }
 }
 
 // Draw the horizontal traffic light
-void HexRenderer::DrawTrafficLight(SDL_Plotter &plotter, double remainingTime,int timeLimit) {
+void HexRenderer::DrawTrafficLight(SDL_Plotter &plotter, double remainingTime,
+                                   int timeLimit) {
 
-    // traffic light
-    color black = {0, 0, 0};
-    color gray = {180, 180, 180};
-    color white = {255, 255, 255};
+  // traffic light
+  color black = {0, 0, 0};
+  color gray = {180, 180, 180};
+  color white = {255, 255, 255};
 
-    // Colors on
-    color green = {0, 255, 0};
-    color orange = {255, 165, 0};
-    color red = {255, 0, 0};
+  // Colors on
+  color green = {0, 255, 0};
+  color orange = {255, 165, 0};
+  color red = {255, 0, 0};
 
-    // Colors off
-    color darkGreen = {0, 70, 0};
-    color darkOrange = {80, 50, 0};
-    color darkRed = {70, 0, 0};
+  // Colors off
+  color darkGreen = {0, 70, 0};
+  color darkOrange = {80, 50, 0};
+  color darkRed = {70, 0, 0};
 
-    // all lights off start
-    color leftLight = darkGreen;
-    color middleLight = darkOrange;
-    color rightLight = darkRed;
+  // all lights off start
+  color leftLight = darkGreen;
+  color middleLight = darkOrange;
+  color rightLight = darkRed;
 
-    // Calculate how much time has passed
-    double elapsedTime = timeLimit - remainingTime;
+  // Calculate how much time has passed
+  double elapsedTime = timeLimit - remainingTime;
 
-    // Green for the first 2 seconds
-    if (elapsedTime < 2) {
+  // Green for the first 2 seconds
+  if (elapsedTime < 2) {
 
-        leftLight = green;
+    leftLight = green;
 
-    }
+  }
 
-    // Red for the last 3 seconds
-    else if (remainingTime <= 3) {
+  // Red for the last 3 seconds
+  else if (remainingTime <= 3) {
 
-        rightLight = red;
+    rightLight = red;
 
-    }
+  }
 
-    // Orange for the remaining time
-    else {
+  // Orange for the remaining time
+  else {
 
-        middleLight = orange;
-    }
+    middleLight = orange;
+  }
 
-    // Clear the previous traffic light
-    DrawRect(plotter, 1360, 220, 260, 90, white);
+  // Clear the previous traffic light
+  DrawRect(plotter, 1360, 220, 260, 90, white);
 
+  // gray background
+  DrawRect(plotter, 1360, 220, 220, 50, gray);
 
-    // gray background
-    DrawRect(plotter, 1360, 220, 220, 50, gray);
+  // three lights
+  DrawCircle(plotter, 1290, 220, 18, leftLight);
 
-    //three lights
-    DrawCircle(plotter, 1290, 220, 18, leftLight);
+  DrawCircle(plotter, 1360, 220, 18, middleLight);
 
-    DrawCircle(plotter, 1360, 220, 18, middleLight);
-
-    DrawCircle(plotter, 1430, 220, 18, rightLight);
+  DrawCircle(plotter, 1430, 220, 18, rightLight);
 }
-
