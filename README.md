@@ -7,13 +7,14 @@
 - Lydia Pound
 - Addison Thomas
 
-## Compiler version used: 
+## Compiler version used: C++11
 
 ## Full compile command:
-
+### Windows:
+### MacOS:
+We don't have a Mac to test on so we are unsure what the compilation command would be. But it is likely similar to the Linux command.
 ### Linux:
-
-- <pre>g++ -std=c++11 main.cpp SDL_Plotter.cpp HexBoard.cpp HexCell.cpp HexRenderer.cpp HexGame.cpp HexTester.cpp MenuScreen.cpp $(pkg-config --cflags --libs sdl3 sdl3-mixer) -o plotter_project.o</pre>
+<pre>g++ -std=c++11 main.cpp SDL_Plotter.cpp HexBoard.cpp HexCell.cpp HexRenderer.cpp HexGame.cpp HexTester.cpp MenuScreen.cpp $(pkg-config --cflags --libs sdl3 sdl3-mixer) -o plotter_project.o</pre>
 
 ## Instructions for running the graphical game
 
@@ -35,3 +36,13 @@ There is no way to return to the main menu from a game. If you want to switch bo
 - HexGame.cpp
 - HexTester.h
 - HexTester.cpp
+- HexRenderer.h
+- HexRenderer.cpp
+- MenuScreen.h
+- MenuScreen.cpp
+- SDL_Plotter.h
+- SDL_Plotter.cpp
+- main.cpp
+- PlaceClick.wav
+- WinSound.wav
+- GoodDesign.wav
