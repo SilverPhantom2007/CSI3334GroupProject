@@ -321,9 +321,9 @@ void HexRenderer::OnPlayerClickHex(SDL_Plotter &plotter, int player, int boardX,
   color gray = {100, 100, 100};
   color fillColor = {0, 0, 0};
   // this can be fixed to be better
-  if (player == 2) {
+  if (player == 1) {
     fillColor = red;
-  } else if (player == 1) {
+  } else if (player == 2) {
     fillColor = blue;
   }
   std::pair<bool, std::pair<int, int>> match =
