@@ -58,7 +58,8 @@ int main(int argc, char **argv) {
       }
     }
 
-    renderer.DrawRect(p, 0, 0, WIDTH, HEIGHT, {255, 255, 255});
+    p.clear();
+    // renderer.DrawRect(p, 0, 0, WIDTH, HEIGHT, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
 
     // -TIMER CODE-
