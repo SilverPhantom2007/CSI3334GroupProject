@@ -93,6 +93,9 @@ int main(int argc, char **argv) {
           if (moveAccepted) {
             renderer.OnPlayerClickHex(p, currentPlayer, BOARDX, BOARDY,
                                       boardSize, click.x, click.y);
+
+            p.initSound("PlaceClick.wav");
+            p.playSound("PlaceClick.wav");
             // Check if like... any player has won
             int winner = game.GetGameStatus();
 
