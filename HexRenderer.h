@@ -32,7 +32,6 @@ public:
                   color fillColor);
 
     std::pair<int,int> GetCoords(int i, int j, int left, int top, int size);
-
     bool CheckHexCoords(int xcoord, int ycoord, int radius, int mouseX, int mouseY);
     std::pair<bool,std::pair<int,int>> CheckHexBoardCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY);
     void PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor);

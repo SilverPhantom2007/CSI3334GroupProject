@@ -206,9 +206,9 @@ bool HexRenderer::CheckHexCoords(int x, int y, int radius, int mouseX, int mouse
 
   for (int i = leftX; i < rightX; i++) {
     for (int j = topMidY; j < bottomMidY; j++) {
-        if (i == mouseX && j == mouseY) {
-          coordFound = true;
-        }
+      if (i == mouseX && j == mouseY) {
+        coordFound = true;
+      }
     }
   } 
 
