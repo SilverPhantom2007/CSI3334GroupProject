@@ -68,6 +68,7 @@ int main(int argc, char **argv) {
       unsigned int currentTime = SDL_GetTicks();
       if(currentTime - startTime >= INTERVAL){
         // update the current player
+        startTime = currentTime;
       }
 
         p.update();
