@@ -7,31 +7,93 @@ class HexRenderer {
 public:
     int border = 5;
 
+    /*
+    Description: plots a rectangle with the center at (x,y), 
+      a given width and height, and a given color.
+    */
     void DrawRect(SDL_Plotter &plotter, int x, int y, int width, int height,
                   color fillColor);
 
+    /*
+    Description: plots the center rectangle (horiztonal bar) of a hexagon.
+      Center is (x,y), radius and fillColor are given as well. The function
+      performs the math to calculate the location, length, and width of the 
+      rectangle before plotting.
+    */
     void DrawHexCenter(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
+       
+    /*
+    Description: plots the upper left triangle of the hexagon. (x,y) is the
+      center of the overall hexagon, and the points and boundaries of the 
+      triangle are calculated withini the function before plotting.
+    */
     void DrawHexTopLeft(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
+
+    /*
+    Description: plots the upper right triangle of the hexagon. (x,y) is the
+      center of the overall hexagon, and the points and boundaries of the 
+      triangle are calculated withini the function before plotting.
+    */
     void DrawHexTopRight(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
+
+    /*
+    Description: plots the lower left triangle of the hexagon. (x,y) is the
+      center of the overall hexagon, and the points and boundaries of the 
+      triangle are calculated withini the function before plotting.
+    */
     void DrawHexBottomLeft(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
+
+    /*
+    Description: plots the lower right triangle of the hexagon. (x,y) is the
+      center of the overall hexagon, and the points and boundaries of the 
+      triangle are calculated withini the function before plotting.
+    */
     void DrawHexBottomRight(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
+
+    /*
+    Description: plots an entire hexagon with center (x,y) and a given radius
+      and fill color. Plots by calling the following functions: DrawHexCenter,
+      DrawHexTopLeft, DrawHexTopRight, DrawHexBottomLeft, DrawHexBottomRight.
+    */
     void DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
                  color fillColor);
 
+    /* 
+    Description: Sets the radius of each hex in a board for a given board size.
+      Sets a larger radius for a smaller board size. The radius 
+      ranges from 20-50 depending on size. 
+    */
     int SetHexRadius(int size);
-    void DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
+
+    /* 
+    Description: Plots the side borders (with red and blue edges) around the board.
+      Left and top are the coordinates for the top left corner of the board, and 
+      size is the board size.
+    */
+    void DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size);
+
+    /*
+    Description: Draws the hex board with a given radius and top corner (x,y). 
+      The board includes tiled hexes, each with an outline, and a border with 
+      the player colors around the edge.
+    */
     void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
 
-    void DrawText(SDL_Plotter &plotter, std::string text, int x, int y,
-                  int size,
-                  color fillColor);
-
+    /*
+    Description: Gets the coordinates of the center pixel of a hexagon. Left and
+     top is the coordinates for the top left point of the board. i and j are the 
+     board coordinates (0-6 for a 7x7 board for example). Radius is the radius of
+     a hexagon on the board. Calculates and returns the coordinates to convert from
+     board to pixel (screen) coordinates.
+    */
     std::pair<int,int> GetCoords(int i, int j, int left, int top, int size);
+
+    
     bool CheckHexCoords(int xcoord, int ycoord, int radius, int mouseX, int mouseY);
     std::pair<bool,std::pair<int,int>> CheckHexBoardCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY);
     void PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor);

@@ -5,7 +5,6 @@
 
 void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
                            int height, color fillColor) {
-  // in this case, x and y are the center of the rectangle
   int left = x - (width / 2);
   int right = x + (width / 2);
   int top = y - (height / 2);
@@ -15,7 +14,6 @@ void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
       plotter.plotPixel(i, j, fillColor);
     }
   }
-  // plotter.update(); // not sure if this is necessary
 }
 
 void HexRenderer::DrawHexCenter(SDL_Plotter &plotter, int x, int y, int radius,
@@ -103,8 +101,23 @@ void HexRenderer::DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
   DrawHexBottomRight(plotter, x, y, radius, fillColor);
 }
 
+int HexRenderer::SetHexRadius(int size) {
+  int radius = 0;
+  if (size <= 7) {
+    radius = 50;
+  } else if (size < 12) {
+    radius = 35;
+  } else if (size < 15) {
+    radius = 30;
+  } else {
+    radius = 20;
+  }
+  return radius;
+}
+
 void HexRenderer::DrawBoardBigBorder(SDL_Plotter &plotter, int left, int top,
-                                     int size, int radius) {
+        int size) {
+  int radius = SetHexRadius(size);
   int borderBig = 20;
   if (radius <= 30) {
     borderBig = 15;
@@ -153,20 +166,6 @@ void HexRenderer::DrawBoardBigBorder(SDL_Plotter &plotter, int left, int top,
   DrawHex(plotter, xcoord, ycoord, radius + borderBig, red);
 }
 
-int HexRenderer::SetHexRadius(int size) {
-  int radius = 0;
-  if (size <= 7) {
-    radius = 50;
-  } else if (size < 12) {
-    radius = 35;
-  } else if (size < 15) {
-    radius = 30;
-  } else {
-    radius = 20;
-  }
-  return radius;
-}
-
 void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
   int left = x;
   int top = y;
@@ -175,7 +174,7 @@ void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
 
-  DrawBoardBigBorder(plotter, left, top, size, radius);
+  DrawBoardBigBorder(plotter, left, top, size);
 
   // draws all the hexagons
   for (int i = 0; i < size; i++) {
@@ -192,8 +191,15 @@ void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
   }
 }
 
-void HexRenderer::DrawText(SDL_Plotter &plotter, std::string text, int x, int y,
-                           int size, color fillColor) {}
+std::pair<int, int> HexRenderer::GetCoords(int i, int j, int left, int top,
+                                           int radius) {
+
+  std::pair<int, int> coords;
+  coords.first = i * (radius * sqrt(3) + border) +
+                 j * (radius * sqrt(3) / 2 + border / 2) + left;
+  coords.second = j * (3 * radius / 2 + border) + top;
+  return coords;
+}
 
 bool HexRenderer::CheckHexCoords(int x, int y, int radius, int mouseX,
                                  int mouseY) {
@@ -332,16 +338,6 @@ void HexRenderer::OnPlayerClickHex(SDL_Plotter &plotter, int player, int boardX,
     PlotOnNearestHexCell(plotter, match.second, boardX, boardY,
                          SetHexRadius(size), fillColor);
   }
-}
-
-std::pair<int, int> HexRenderer::GetCoords(int i, int j, int left, int top,
-                                           int radius) {
-
-  std::pair<int, int> coords;
-  coords.first = i * (radius * sqrt(3) + border) +
-                 j * (radius * sqrt(3) / 2 + border / 2) + left;
-  coords.second = j * (3 * radius / 2 + border) + top;
-  return coords;
 }
 
 bool HexRenderer::CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX,
