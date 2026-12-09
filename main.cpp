@@ -47,7 +47,8 @@ int main(int argc, char **argv) {
 
     bool exitMenu = false;
     m.drawFullMenuScreen(renderer, p);
-    while (!exitMenu) {
+    p.update();
+    while (!exitMenu && !p.getQuit()) {
       if (p.mouseClick()) {
         const point menuClick = p.getMouseClick();
         boardSize = renderer.MenuScreenClick(p, menuClick.x, menuClick.y);
