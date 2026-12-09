@@ -13,7 +13,7 @@
 #include <unordered_set>
 
 // Notes from Victor
-// Aything that has "good!" over it, means that its... good
+// Anything that has "good!" over it, means that its... good
 // However dont be afraid to change or further verify just in case! :)
 
 // Good!
