@@ -204,7 +204,7 @@ std::pair<int, int> HexRenderer::GetCoords(int i, int j, int left, int top,
 
   std::pair<int, int> coords;
   coords.first = i * (radius * sqrt(3) + border) +
-                 j * (radius * sqrt(3) / 2 + border / 2) + left;
+                 j * ((radius * sqrt(3) + border) / 2) + left;
   coords.second = j * (3 * radius / 2 + border) + top;
   return coords;
 }
