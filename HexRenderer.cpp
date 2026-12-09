@@ -344,7 +344,7 @@ std::pair<int, int> HexRenderer::GetCoords(int i, int j, int left, int top,
   return coords;
 }
 
-bool CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX,
+bool HexRenderer::CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX,
                      int mouseY) {
   bool coordFound = false;
   int left = xcoord - (width / 2);
@@ -361,7 +361,7 @@ bool CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX,
   return coordFound;
 }
 
-int MenuScreenClick(SDL_Plotter &plotter, int mouseX, int mouseY) {
+int HexRenderer::MenuScreenClick(SDL_Plotter &plotter, int mouseX, int mouseY) {
   int boardSize = 0;
 
   if (CheckRectCoords(650, 700, 160, 80, mouseX, mouseY)) {
