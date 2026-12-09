@@ -23,11 +23,11 @@ using namespace std;
 int main(int argc, char **argv) {
   const int HEIGHT = 900;
   const int WIDTH = 1650;
-  const int BOARDX = 100;
-  const int BOARDY = 100;
+  const int BOARDX = 400;
+  const int BOARDY = 200;
   int boardSize = 0;
   bool flag = false;
-
+  
   // -TIMER CODE-
   const int INTERVAL = 10; // timer temporarily lasts for 30 seconds, must
                            // make function to choose between different times
