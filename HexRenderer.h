@@ -93,11 +93,41 @@ public:
     */
     std::pair<int,int> GetCoords(int i, int j, int left, int top, int size);
 
-    
+    /*
+    Description: Checks if a given point (mouseX,mouseY) falls within a hexagon
+      at (x,y) with a given radius. True is returned if the point does fall
+      within the range, false otherwise. 
+    */
     bool CheckHexCoords(int xcoord, int ycoord, int radius, int mouseX, int mouseY);
+
+    /*
+    Description: Checks if and where a given point (mouseX,mouseY) falls within
+      the hex board. Returns false and (-1,-1) if the point doesn't exist, 
+      otherwise returns true and the board coordinates (0 to size-1) for the hex
+      that the pixel point falls within. Calls CheckHexCoords for each cell in the 
+      board and sets the board coordinates if true. 
+    */
     std::pair<bool,std::pair<int,int>> CheckHexBoardCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY);
+
+    /*
+    Description: Plots a hexagon with a specified color given the board dimensions 
+      and the board coordinates of the hex. 
+    */
     void PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor);
+
+    /*
+    Description: Checks the color of a given screen pixel point (mouseX,mouseY).
+      Calls getColor (from SDL_Plotter) and converts the Uint32 into 3 ints
+      for R,G,B. Checks if each point is 200 for the background gray color. 
+      Returns true if the color is gray, false otherwise.
+    */
     bool CheckPointColor(SDL_Plotter& plotter, int mouseX, int mouseY);
+
+    /* 
+    Description: On player click, calls CheckHexBoardCoordMatch to get the nearest
+      hex board coordinates. CheckPointColor is called on the point as well. If both 
+      are true, PlotOnNearestHexCell is called with color based on the player.
+    */
     void OnPlayerClickHex(SDL_Plotter& plotter, int player, int boardX, int boardY, int size, int mouseX, int mouseY);
 
     

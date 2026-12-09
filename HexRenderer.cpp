@@ -4,7 +4,7 @@
 #include <string>
 
 void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
-                           int height, color fillColor) {
+    int height, color fillColor) {
   int left = x - (width / 2);
   int right = x + (width / 2);
   int top = y - (height / 2);
@@ -17,7 +17,7 @@ void HexRenderer::DrawRect(SDL_Plotter &plotter, int x, int y, int width,
 }
 
 void HexRenderer::DrawHexCenter(SDL_Plotter &plotter, int x, int y, int radius,
-                                color fillColor) {
+    color fillColor) {
   int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
   int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
   int topMidY = y - radius / 2;
@@ -30,7 +30,7 @@ void HexRenderer::DrawHexCenter(SDL_Plotter &plotter, int x, int y, int radius,
 }
 
 void HexRenderer::DrawHexTopLeft(SDL_Plotter &plotter, int x, int y, int radius,
-                                 color fillColor) {
+    color fillColor) {
   int centerX = x;
   int topY = y - radius;
   int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
@@ -46,7 +46,7 @@ void HexRenderer::DrawHexTopLeft(SDL_Plotter &plotter, int x, int y, int radius,
 }
 
 void HexRenderer::DrawHexTopRight(SDL_Plotter &plotter, int x, int y,
-                                  int radius, color fillColor) {
+    int radius, color fillColor) {
   int centerX = x;
   int topY = y - radius;
   int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
@@ -62,7 +62,7 @@ void HexRenderer::DrawHexTopRight(SDL_Plotter &plotter, int x, int y,
 }
 
 void HexRenderer::DrawHexBottomLeft(SDL_Plotter &plotter, int x, int y,
-                                    int radius, color fillColor) {
+    int radius, color fillColor) {
   int centerX = x;
   int bottomY = y + radius;
   int leftX = static_cast<int>(x - (radius * sqrt(3) / 2));
@@ -78,7 +78,7 @@ void HexRenderer::DrawHexBottomLeft(SDL_Plotter &plotter, int x, int y,
 }
 
 void HexRenderer::DrawHexBottomRight(SDL_Plotter &plotter, int x, int y,
-                                     int radius, color fillColor) {
+    int radius, color fillColor) {
   int centerX = x;
   int bottomY = y + radius;
   int rightX = static_cast<int>(x + (radius * sqrt(3) / 2));
@@ -93,7 +93,7 @@ void HexRenderer::DrawHexBottomRight(SDL_Plotter &plotter, int x, int y,
 }
 
 void HexRenderer::DrawHex(SDL_Plotter &plotter, int x, int y, int radius,
-                          color fillColor) {
+     color fillColor) {
   DrawHexCenter(plotter, x, y, radius, fillColor);
   DrawHexTopLeft(plotter, x, y, radius, fillColor);
   DrawHexTopRight(plotter, x, y, radius, fillColor);
@@ -116,7 +116,7 @@ int HexRenderer::SetHexRadius(int size) {
 }
 
 void HexRenderer::DrawBoardBigBorder(SDL_Plotter &plotter, int left, int top,
-        int size) {
+    int size) {
   int radius = SetHexRadius(size);
   int borderBig = 20;
   if (radius <= 30) {
@@ -192,7 +192,7 @@ void HexRenderer::DrawBoard(SDL_Plotter &plotter, int x, int y, int size) {
 }
 
 std::pair<int, int> HexRenderer::GetCoords(int i, int j, int left, int top,
-                                           int radius) {
+    int radius) {
 
   std::pair<int, int> coords;
   coords.first = i * (radius * sqrt(3) + border) +
@@ -289,8 +289,6 @@ HexRenderer::CheckHexBoardCoordMatch(int boardX, int boardY, int size,
       match, std::pair<int, int>(xBoardCoord, yBoardCoord));
 }
 
-// If match.first:
-// call with match.second
 void HexRenderer::PlotOnNearestHexCell(SDL_Plotter &plotter,
                                        std::pair<int, int> matchCoords,
                                        int boardX, int boardY, int radius,
