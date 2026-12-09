@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
         const point click = p.getMouseClick();
         std::pair<bool, std::pair<int, int>> match;
         player += 1;
-        renderer.OnPlayerClick(p, player % 2, BOARDX, BOARDY, boardSize,
+        renderer.OnPlayerClickHex(p, player % 2, BOARDX, BOARDY, boardSize,
                                click.x, click.y);
       }
 
