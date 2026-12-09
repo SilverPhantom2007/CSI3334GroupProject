@@ -374,3 +374,96 @@ int HexRenderer::MenuScreenClick(SDL_Plotter &plotter, int mouseX, int mouseY) {
 
   return boardSize;
 }
+
+void HexRenderer::DrawCircle(SDL_Plotter &plotter,int x, int y,int radius, color fillColor) {
+
+    // circle boundary
+    int left = x - radius;
+    int right = x + radius;
+    int top = y - radius;
+    int bottom = y + radius;
+
+    // iterate thriough pixel
+    for (int i = left; i <= right; i++) {
+
+        for (int j = top; j <= bottom; j++) {
+
+            int xDistance = i - x;
+            int yDistance = j - y;
+
+            // checks if pixels are in circle... so its a circle
+            if (xDistance * xDistance +
+                yDistance * yDistance <= radius * radius) {
+
+                // Make sure the pixel is within the window(unsure if needed)
+                if (i >= 0 && i < plotter.getCol() &&
+                    j >= 0 && j < plotter.getRow()) {
+
+                    plotter.plotPixel(i, j, fillColor);
+                }
+            }
+        }
+    }
+}
+
+// Draw the horizontal traffic light
+void HexRenderer::DrawTrafficLight(SDL_Plotter &plotter, double remainingTime,int timeLimit) {
+
+    // traffic light
+    color black = {0, 0, 0};
+    color gray = {180, 180, 180};
+    color white = {255, 255, 255};
+
+    // Colors on
+    color green = {0, 255, 0};
+    color orange = {255, 165, 0};
+    color red = {255, 0, 0};
+
+    // Colors off
+    color darkGreen = {0, 70, 0};
+    color darkOrange = {80, 50, 0};
+    color darkRed = {70, 0, 0};
+
+    // all lights off start
+    color leftLight = darkGreen;
+    color middleLight = darkOrange;
+    color rightLight = darkRed;
+
+    // Calculate how much time has passed
+    double elapsedTime = timeLimit - remainingTime;
+
+    // Green for the first 2 seconds
+    if (elapsedTime < 2) {
+
+        leftLight = green;
+
+    }
+
+    // Red for the last 3 seconds
+    else if (remainingTime <= 3) {
+
+        rightLight = red;
+
+    }
+
+    // Orange for the remaining time
+    else {
+
+        middleLight = orange;
+    }
+
+    // Clear the previous traffic light
+    DrawRect(plotter, 1360, 220, 260, 90, white);
+
+
+    // gray background
+    DrawRect(plotter, 1360, 220, 220, 50, gray);
+
+    //three lights
+    DrawCircle(plotter, 1290, 220, 18, leftLight);
+
+    DrawCircle(plotter, 1360, 220, 18, middleLight);
+
+    DrawCircle(plotter, 1430, 220, 18, rightLight);
+}
+

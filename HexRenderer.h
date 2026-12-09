@@ -44,6 +44,12 @@ public:
     void RenderCorrectBoard(SDL_Plotter& plotter, std::pair<int,int>
   matchCoords,
   int radius, color fillColor);
+    void DrawCircle(SDL_Plotter &plotter, int x, int y,
+                    int radius, color fillColor);
+
+    void DrawTrafficLight(SDL_Plotter &plotter,
+                          double remainingTime,
+                          int timeLimit);
 };
 
 #endif
