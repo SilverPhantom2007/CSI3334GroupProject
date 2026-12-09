@@ -97,10 +97,10 @@ void HexRenderer::DrawHex(SDL_Plotter& plotter, int x, int y, int radius, color 
     DrawHexBottomRight(plotter,x,y,radius,fillColor);
 }
 
-void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius) {
-  int border2 = 20;
+void HexRenderer::DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size, int radius) {
+  int borderBig = 20;
   if (radius <= 30) {
-    border2 = 15;
+    borderBig = 15;
   }
 
   color red = {158, 17, 17};
@@ -109,35 +109,41 @@ void HexRenderer::DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int s
 
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
-      int ycoord = j * (3 * radius / 2) + top;
+      std::pair<int,int> coords = GetCoords(i,j,left,top,radius);
+      int xcoord = coords.first;
+      int ycoord = coords.second;
       if (j == 0 || j == size - 1) {
-        DrawHex(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHex(plotter, xcoord, ycoord, radius + borderBig, red);
       }
       if (i == 0 || i == size - 1) {
-        DrawHex(plotter, xcoord, ycoord, radius + border2, blue);
+        DrawHex(plotter, xcoord, ycoord, radius + borderBig, blue);
       }
       if (i == 0 && j == 0) {
-        DrawHexTopLeft(plotter, xcoord, ycoord, radius + border2, red);
-        DrawHexTopRight(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHexTopLeft(plotter, xcoord, ycoord, radius + borderBig, red);
+        DrawHexTopRight(plotter, xcoord, ycoord, radius + borderBig, red);
       }
       if (i == size - 1 && j == size - 1) {
-        DrawHexBottomLeft(plotter, xcoord, ycoord, radius + border2, red);
-        DrawHexBottomRight(plotter, xcoord, ycoord, radius + border2, red);
+        DrawHexBottomLeft(plotter, xcoord, ycoord, radius + borderBig, red);
+        DrawHexBottomRight(plotter, xcoord, ycoord, radius + borderBig, red);
       }
       if (i == 0 && j == size - 1) {
-        DrawHexBottomRight(plotter, xcoord, ycoord, radius + border2, red);
-        DrawHexBottomLeft(plotter, xcoord, ycoord, radius + border2, purple);
+        DrawHexBottomRight(plotter, xcoord, ycoord, radius + borderBig, red);
+        DrawHexBottomLeft(plotter, xcoord, ycoord, radius + borderBig, purple);
       }
       if (i == size - 1 && j == 0) {
-        DrawHexTopLeft(plotter, xcoord, ycoord, radius + border2, red);
-        DrawHexTopRight(plotter, xcoord, ycoord, radius + border2, purple);
+        DrawHexTopLeft(plotter, xcoord, ycoord, radius + borderBig, red);
+        DrawHexTopRight(plotter, xcoord, ycoord, radius + borderBig, purple);
       }
     }
   }
-  DrawHex(plotter, ((size - 2) * radius * sqrt(3)) + left, top, radius + border2, red);
-  DrawHex(plotter, ((size - 2) * radius * sqrt(3)) + (size - 1) * (radius * sqrt(3) / 2) + left,
-   (size - 1) * (3 * radius / 2) + top, radius + border2, red);
+  std::pair<int,int> coords = GetCoords(size - 2, 0, left, top, radius);
+  int xcoord = coords.first;
+  int ycoord = coords.second;
+  DrawHex(plotter, xcoord, ycoord, radius + borderBig, red);
+  coords = GetCoords(size - 2, size - 1, left, top, radius);
+  xcoord = coords.first;
+  ycoord = coords.second;
+  DrawHex(plotter, xcoord, ycoord, radius + borderBig, red);
 }
 
 int HexRenderer::SetHexRadius(int size) {
@@ -161,18 +167,18 @@ void HexRenderer::DrawBoard(SDL_Plotter& plotter, int x, int y, int size) {
   int left = x;
   int top = y;
   int radius = SetHexRadius(size);
-  int border = 5;
 
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
 
-  DrawBoardBorder(plotter,left,top,size,radius);
+  DrawBoardBigBorder(plotter,left,top,size,radius);
 
   // draws all the hexagons
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
-      int ycoord = j * (3 * radius / 2) + top;
+      std::pair<int,int> coords = GetCoords(i,j,left,top,radius);
+      int xcoord = coords.first;
+      int ycoord = coords.second;
       color black = {0, 0, 0};
       color gray = {200, 200, 200};
 
@@ -258,8 +264,9 @@ std::pair<bool,std::pair<int,int>> HexRenderer::CheckHexBoardCoordMatch(int boar
 
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      int xcoord = (i * radius * sqrt(3)) + j * (radius * sqrt(3) / 2) + left;
-      int ycoord = j * (3 * radius / 2) + top;
+      std::pair<int,int> coords = GetCoords(i,j,left,top,radius);
+      int xcoord = coords.first;
+      int ycoord = coords.second;
       if (CheckHexCoords(xcoord, ycoord, radius, mouseX, mouseY)) {
         match = true;
         xBoardCoord = i;
@@ -272,10 +279,11 @@ std::pair<bool,std::pair<int,int>> HexRenderer::CheckHexBoardCoordMatch(int boar
 
 // If match.first: 
 // call with match.second
-void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int radius, color fillColor) {
-    int xcoord = (matchCoords.first * radius * sqrt(3)) 
-        + matchCoords.second * radius * (sqrt(3) / 2) + 100;
-    int ycoord = matchCoords.second * (3 * radius / 2) + 100;
+void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor) {
+
+    std::pair<int,int> coords = GetCoords(matchCoords.first,matchCoords.second,boardX,boardY,radius);
+    int xcoord = coords.first;
+    int ycoord = coords.second;
     DrawHex(plotter,xcoord,ycoord,radius,fillColor);
 }
 
@@ -292,9 +300,14 @@ void HexRenderer::OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, in
   }
   std::pair<bool,std::pair<int,int>> match = CheckHexBoardCoordMatch(boardX,boardY,size,mouseX,mouseY);
   if (match.first) {// && checkPointColor == grayColor) { // will update later
-    PlotOnNearestHexCell(plotter,match.second,SetHexRadius(size),fillColor);
+    PlotOnNearestHexCell(plotter,match.second,boardX,boardY,SetHexRadius(size),fillColor);
   }
 
 }
 
-  
+std::pair<int,int> HexRenderer::GetCoords(int i, int j, int left, int top, int radius) {
+    std::pair<int,int> coords;
+    coords.first = i * (radius * sqrt(3) + border) + j * (radius * sqrt(3) / 2 + border / 2) + left;
+    coords.second = j * (3 * radius / 2 + border) + top;
+    return coords;
+}

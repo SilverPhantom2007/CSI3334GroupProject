@@ -5,6 +5,8 @@
 
 class HexRenderer {
 public:
+    int border = 5;
+
     void DrawRect(SDL_Plotter &plotter, int x, int y, int width, int height,
                   color fillColor);
 
@@ -22,16 +24,18 @@ public:
                  color fillColor);
 
     int SetHexRadius(int size);
-    void DrawBoardBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
+    void DrawBoardBigBorder(SDL_Plotter& plotter, int left, int top, int size, int radius);
     void DrawBoard(SDL_Plotter &plotter, int x, int y, int size);
 
     void DrawText(SDL_Plotter &plotter, std::string text, int x, int y,
                   int size,
                   color fillColor);
 
+    std::pair<int,int> GetCoords(int i, int j, int left, int top, int size);
+
     bool CheckHexCoords(int xcoord, int ycoord, int radius, int mouseX, int mouseY);
     std::pair<bool,std::pair<int,int>> CheckHexBoardCoordMatch(int boardX, int boardY, int size, int mouseX, int mouseY);
-    void PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int radius, color fillColor);
+    void PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor);
     void OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, int boardY, int size, int mouseX, int mouseY);
 };
 
