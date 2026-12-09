@@ -280,7 +280,6 @@ std::pair<bool,std::pair<int,int>> HexRenderer::CheckHexBoardCoordMatch(int boar
 // If match.first: 
 // call with match.second
 void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> matchCoords, int boardX, int boardY, int radius, color fillColor) {
-
     std::pair<int,int> coords = GetCoords(matchCoords.first,matchCoords.second,boardX,boardY,radius);
     int xcoord = coords.first;
     int ycoord = coords.second;
