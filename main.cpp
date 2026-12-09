@@ -70,10 +70,15 @@ int main(int argc, char **argv) {
     game.SetBoardSize(boardSize);
     game.StartGame();
 
-    while (game.GetGameStatus() == 0 && !p.getQuit()) {
+    while (!p.getQuit()) {
       p.update();
       if (p.kbhit()) {
-        p.getKey();
+        if (p.getKey() == 'r') {
+          game.ResetGame();
+          game.StartGame();
+          p.clear();
+          renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
+        }
       }
 
       while (p.mouseClick()) {
@@ -86,25 +91,30 @@ int main(int argc, char **argv) {
           bool moveAccepted = game.PlayMove(match.second.second,
                                             match.second.first, currentPlayer);
           if (moveAccepted) {
-            renderer.OnPlayerClickHex(p, currentPlayer,BOARDX, BOARDY,boardSize, click.x, click.y);
-        	     // Check if like... any player has won
-        	     int winner = game.GetGameStatus();
+            renderer.OnPlayerClickHex(p, currentPlayer, BOARDX, BOARDY,
+                                      boardSize, click.x, click.y);
+            // Check if like... any player has won
+            int winner = game.GetGameStatus();
 
-        	     // Check if red 
-        	     if (winner == 1) {
-        	       p.initSound("WinSound.wav");
-        	       p.playSound("WinSound.wav");
+            // Check if red
+            if (winner == 1) {
+              p.initSound("WinSound.wav");
+              p.playSound("WinSound.wav");
 
-        	       cout << "RED WINS!" << endl;
-        	     }
+              renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100,
+                                color(255, 0, 0));
+              cout << "RED WINS!" << endl;
+            }
 
-        	     // else then blue
-        	     else if (winner == 2) {
-        	       p.initSound("WinSound.wav");
-        	       p.playSound("WinSound.wav");
+            // else then blue
+            else if (winner == 2) {
+              p.initSound("WinSound.wav");
+              p.playSound("WinSound.wav");
 
-        	       cout << "BLUE WINS!" << endl;
-        	     }
+              renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100,
+                                color(0, 0, 255));
+              cout << "BLUE WINS!" << endl;
+            }
           }
         }
       }
@@ -118,27 +128,6 @@ int main(int argc, char **argv) {
       }
 
       p.update();
-    }
-
-    if (game.GetGameStatus() > 0) {
-      p.initSound("WinSound.wav");
-      p.playSound("WinSound.wav");
-
-      color winColor;
-      if (game.GetGameStatus() == 1) {
-        winColor = color(255, 0, 0);
-      } else if (game.GetGameStatus() == 2) {
-        winColor = color(0, 0, 255);
-      }
-
-      renderer.DrawRect(p, WIDTH - 200, HEIGHT / 2, 100, 100, winColor);
-
-      while (!p.getQuit()) {
-        p.update();
-        if (p.kbhit()) {
-          p.getKey();
-        }
-      }
     }
   }
 
