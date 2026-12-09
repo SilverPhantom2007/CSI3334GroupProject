@@ -45,40 +45,121 @@ bool HexBoard::AddCell(int row, int col, int player) {
   return added;
 }
 
-// not done!
+// done!
 bool HexBoard::CheckPlayerWin(int player) const {
-  std::unordered_set<HexCell> visitedCells;
-  bool finalCheck = false;
 
-  // this isn't quite right. needs to check starting at a side.
-  // Victor - ok  added GetRow/GetCol to check specifically for specific side
-  // Addison - we need to be sure to exit the loop once finalCheck = true so
-  // that
-  //     we don't perform a recursive call on cells that don't need to be
-  //     checked. Change it to a standard for loop??
-  for (const HexCell &cell : board) {
+    std::unordered_set<HexCell> visitedCells;
 
-    // Make sure its corresponding player
-    if (cell.GetPlayer() == player) {
+    bool finalCheck = false;
 
-      if (player == 1 && cell.GetRow() == 0) {
-        if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
-          finalCheck = true;
+    // Check starting from the corresponding side of the board
+    for (std::unordered_set<HexCell>::const_iterator it = board.begin();
+         !finalCheck && it != board.end(); ++it) {
+
+        const HexCell& cell = *it;
+
+        // Make sure its the corresponding player
+        if (cell.GetPlayer() == player) {
+
+            // Check if P1 starts at the top
+            if (player == 1 && cell.GetRow() == 0) {
+
+                if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
+                    finalCheck = true;
+                }
+            }
+
+            // Check if P2 starts at the left side
+            if (player == 2 && cell.GetCol() == 0) {
+
+                if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
+                    finalCheck = true;
+                }
+            }
         }
-      }
-
-      if (player == 2 && cell.GetCol() == 0) {
-        if (CheckPlayerWinRecursive(player, cell, &visitedCells)) {
-          finalCheck = true;
-        }
-      }
     }
-  }
 
-  // returns if its either player 1 or 2 or neither (aka any other number)
-  return finalCheck;
+    // Return whether the player has won
+    return finalCheck;
 }
 
+
+bool HexBoard::CheckPlayerWinRecursive(
+    int player, const HexCell &cell,
+    std::unordered_set<HexCell> *visitedCells) const {
+
+    // Check if cell has already been visited
+    if (visitedCells->count(cell) != 0) {
+
+        // If already visited, return false
+        return false;
+    }
+
+    // Mark cell as visited
+    visitedCells->insert(cell);
+
+    // Check if P1 has reached the bottom
+    if (player == 1 && cell.GetRow() == size - 1) {
+        return true;
+    }
+
+    // Check if P2 has reached the right side
+    if (player == 2 && cell.GetCol() == size - 1) {
+        return true;
+    }
+
+    // The 6 neighboring sides of a hexagon
+    const int rowChange[6] = {-1, -1, 0, 0, 1, 1};
+    const int colChange[6] = {0, 1, -1, 1, -1, 0};
+
+    // Go through each neighboring cell
+    for (int i = 0; i < 6; i++) {
+
+        int newRow = cell.GetRow() + rowChange[i];
+        int newCol = cell.GetCol() + colChange[i];
+
+        // Make sure neighbors are within range of board
+        if (newRow >= 0 && newRow < size &&
+            newCol >= 0 && newCol < size) {
+
+            // Create a cell to search for on the board
+            HexCell neighborCell(newRow, newCol, player);
+
+            // Find the neighboring cell on the actual board
+            std::unordered_set<HexCell>::const_iterator it =
+                board.find(neighborCell);
+
+            // Make sure the neighboring cell actually exists
+            if (it != board.end()) {
+
+                // Make sure the neighbor belongs to the same player
+                if (it->GetPlayer() == player) {
+
+                    // Recursively check the neighboring cell
+                    if (CheckPlayerWinRecursive(player, *it, visitedCells)) {
+
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+
+    // No winning path was found
+    return false;
+}
+
+void HexBoard::ResetBoard() { board.clear(); }
+
+
+
+
+
+
+
+
+
+/*
 // For addison, this is all commented out because it's A) partly undone and B)
 // havent stress tested it
 //  For Victor, I believe I have finished it, but I shall keep it commented out
@@ -86,7 +167,7 @@ bool HexBoard::CheckPlayerWin(int player) const {
 bool HexBoard::CheckPlayerWinRecursive(
     int player, const HexCell &cell,
     std::unordered_set<HexCell> *visitedCells) const {
-  /*
+  
 
   // Check if cell has been visited-
   if(visitedCells->count(cell) != 0){
@@ -136,10 +217,11 @@ bool HexBoard::CheckPlayerWinRecursive(
     }
   }
 
-  */
+  
 
+  
   // No wining pair was found. return false.
   return false;
 }
+*/
 
-void HexBoard::ResetBoard() { board.clear(); }
