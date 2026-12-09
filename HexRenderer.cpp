@@ -1,4 +1,5 @@
 #include "HexRenderer.h"
+#include <iostream>
 #include <cmath>
 #include <string>
 
@@ -286,9 +287,25 @@ void HexRenderer::PlotOnNearestHexCell(SDL_Plotter& plotter, std::pair<int,int> 
     DrawHex(plotter,xcoord,ycoord,radius,fillColor);
 }
 
+bool HexRenderer::CheckPointColor(SDL_Plotter& plotter, int mouseX, int mouseY) {
+  bool match = false;
+  if	(mouseX >= 0 && mouseX < plotter.getCol()	&&
+        mouseY >= 0 && mouseY < plotter.getRow()) {
+    Uint32 intColor = plotter.getColor(mouseX,mouseY);
+    int red = static_cast<int>((intColor >>	16)	&	255u);
+    int	green	=	static_cast<int>((intColor >>	8) & 255u);
+    int	blue = static_cast<int>(intColor & 255u);
+    if (red == 200 && green == 200 && blue == 200) {
+      match = true;
+    }
+  }
+  return match;
+}
+
 void HexRenderer::OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, int boardY, int size, int mouseX, int mouseY) {
   color red = {158, 17, 17};
   color blue = {17, 64, 158};
+  color gray = {100,100,100};
   color fillColor = {0,0,0};
   // this can be fixed to be better
   if (player == 0) {
@@ -298,7 +315,7 @@ void HexRenderer::OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, in
     fillColor = blue;
   }
   std::pair<bool,std::pair<int,int>> match = CheckHexBoardCoordMatch(boardX,boardY,size,mouseX,mouseY);
-  if (match.first) {// && checkPointColor == grayColor) { // will update later
+  if (match.first && CheckPointColor(plotter, mouseX, mouseY)) { 
     PlotOnNearestHexCell(plotter,match.second,boardX,boardY,SetHexRadius(size),fillColor);
   }
 }
