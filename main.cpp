@@ -154,14 +154,6 @@ int main(int argc, char **argv) {
         }
       }
 
-      // -TIMER CODE-
-      /*time_t currentTime;
-      time(&currentTime);
-      if (currentTime - startTime >= INTERVAL) {
-        // update the current player
-        startTime = currentTime;
-      }*/
-
       p.update();
     }
   }
