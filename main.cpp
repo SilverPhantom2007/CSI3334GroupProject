@@ -17,6 +17,10 @@ int main(int argc, char **argv) {
   int boardSize = 11;
   bool flag = false;
 
+  // -TIMER CODE-
+  const int INTERVAL = 30000; // timer temporarily lasts for 30 seconds, must make function to choose between different times
+  unsigned int startTime;
+
   int player = 0; // FOR TESTING ONLY
   HexRenderer renderer;
   MenuScreen m;
@@ -43,8 +47,8 @@ int main(int argc, char **argv) {
     renderer.DrawRect(p, 0, 0, 2000, 1000, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
 
-
-
+    // -TIMER CODE-
+    startTime = SDL_GetTicks();
 
     while (!p.getQuit()) {
       p.update();
@@ -59,6 +63,13 @@ int main(int argc, char **argv) {
         renderer.OnPlayerClick(p, player % 2, BOARDX, BOARDY, boardSize, click
           .x, click.y);
       }
+
+      // -TIMER CODE-
+      unsigned int currentTime = SDL_GetTicks();
+      if(currentTime - startTime >= INTERVAL){
+        // update the current player
+      }
+
         p.update();
     }
   }
