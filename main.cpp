@@ -43,7 +43,7 @@ int main(int argc, char **argv) {
     p.initSound("GoodDesign.wav");
     p.playSound("GoodDesign.wav");
 
-    m.drawFullMenuScreen(p);
+    m.drawFullMenuScreen(renderer, p);
 
     renderer.DrawRect(p, 0, 0, 2000, 1000, {255, 255, 255});
     renderer.DrawBoard(p, BOARDX, BOARDY, boardSize);
