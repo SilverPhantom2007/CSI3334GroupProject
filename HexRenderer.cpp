@@ -321,8 +321,41 @@ void HexRenderer::OnPlayerClick(SDL_Plotter& plotter, int player, int boardX, in
 }
 
 std::pair<int,int> HexRenderer::GetCoords(int i, int j, int left, int top, int radius) {
+
     std::pair<int,int> coords;
     coords.first = i * (radius * sqrt(3) + border) + j * (radius * sqrt(3) / 2 + border / 2) + left;
     coords.second = j * (3 * radius / 2 + border) + top;
     return coords;
 }
+
+bool CheckRectCoords(int xcoord, int ycoord, int width, int height, int mouseX, int mouseY) {
+  bool coordFound = false;
+  int left = xcoord - (width / 2);
+  int right = xcoord + (width / 2);
+  int top = ycoord - (height / 2);
+  int bottom = ycoord + (height / 2);
+  for (int i = left; i < right; i++) {
+    for (int j = top; j < bottom; j++) {
+        if (i == mouseX && j == mouseY) {
+        coordFound = true;
+      }
+    }
+  }
+  return coordFound;
+}
+
+ int MenuScreenClick(SDL_Plotter& plotter, int mouseX, int mouseY) {
+  int boardSize = 0;
+
+  if CheckRectCoords() {
+    boardSize = 7;
+  }
+  else if CheckRectCoords() {
+    boardSize = 9;
+  }
+  else if CheckRectCoords() {
+    boardSize = 11;
+  }
+
+  return boardSize;
+ }
