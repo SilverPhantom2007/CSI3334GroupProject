@@ -1,6 +1,7 @@
 All group members contributed significantly in different ways to the project.
 Tor focused on underlying design and game logic, as well as the non-graphical testing mode.
 Lydia
-Addison
+Addison assisted with and optimized HexBoard, helped with the timer mechanic in main, 
+    fixed some formatting issues with the graphical hex board, and helped with function documentation
 Victor
 Rebecca focused on the graphics: plotting the hexagons, the board, and the logic for selecting and coloring a tile. 
