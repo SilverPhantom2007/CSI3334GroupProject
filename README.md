@@ -11,6 +11,8 @@
 
 ## Full compile command:
 ### Windows:
+Maybe this (but the linking will depend on how SDL is installed on your computer):
+<pre>g++ -std=c++11 main.cpp SDL_Plotter.cpp HexBoard.cpp HexCell.cpp HexRenderer.cpp HexGame.cpp HexTester.cpp MenuScreen.cpp -IC:/msys64/ucrt64/include/SDL3 -LC:/msys64/ucrt64/lib -lmingw32 -lSDL3main -lSDL3 -o plotter_project.exe</pre>
 ### MacOS:
 We don't have a Mac to test on so we are unsure what the compilation command would be. But it is likely similar to the Linux command.
 ### Linux:
