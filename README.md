@@ -50,3 +50,6 @@ There is no way to return to the main menu from a game. If you want to switch bo
 - PlaceClick.wav
 - WinSound.wav
 - GoodDesign.wav
+
+## Development Notebook:
+https://docs.google.com/document/d/1-7ot0BybfRje557xVCxze0GIPQ8-APAsE4pKRSdO1Iw/edit?usp=sharing
