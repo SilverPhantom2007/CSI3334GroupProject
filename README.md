@@ -1,6 +1,6 @@
 # Teal Team Six CSI3334 Group Project
 
-## Names of all group members
+## Names of all group members:
 - Victor Cruz
 - Praetorian Park
 - Rebecca Portwood
@@ -21,8 +21,11 @@ Simply compile and run!
 ## Instructions for running the test mode
 Compile and run with CLI flag "--test" and the name of the test input file. Like so:
 <pre>./plotter_project.o --test hex_sample_input_1.txt</pre>
-## Description of all input controls
-
+## Description of all input controls 
+- Click on main menu buttons to select board size and start game.
+- Click on hex tiles to play a move
+- Press <b>R</b> to restart the game
+- Press <b>Escape</b> to quit the game
 ## Description of known limitations
 
 There is no way to return to the main menu from a game. If you want to switch board sizes, the game needs to be quit and relaunched.
