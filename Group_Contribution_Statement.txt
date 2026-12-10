@@ -3,4 +3,4 @@ Tor focused on underlying design and game logic,
 Lydia
 Addison
 Victor
-Rebecca
+Rebecca focused on the graphics: plotting the hexagons, the board, and the logic for selecting and coloring a tile. 
