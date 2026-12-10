@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="CSI3334GroupProject" targetName="CSI3334GroupProject" />
+    </generated>
+  </component>
+  <component name="CMakeSettings" AUTO_RELOAD="true">
+    <configurations>
+      <configuration PROFILE_NAME="Debug-MSYS2 UCRT64" ENABLED="true" GENERATION_DIR="cmake-build-ucrt" CONFIG_NAME="Debug" TOOLCHAIN_NAME="MSYS2 UCRT64" GENERATION_OPTIONS="-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64 -DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="19a8f451-3733-4b7d-ac3e-d6d1c8f65f23" name="Changes" comment="format + Good Design file!" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug-MSYS2 UCRT64" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;lila-8&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/SilverPhantom2007/CSI3334GroupProject.git&quot;,
+    &quot;accountId&quot;: &quot;f2b841e6-232d-4205-bbe0-eca2262bb287&quot;
+  }
+}</component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="iM3CVUm8" />
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="1" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3LtoF9DiMNcLOUgPyeEMNZKaVNI" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CMake Application.CSI3334GroupProject.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.first.attach.projects": "true",
+    "settings.editor.selected.configurable": "CMakeSettings",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Lydia\CSI3334GroupProject" />
+      <recent name="C:\Users\Lydia\CSI3334GroupProject\cmake-build-ucrt" />
+      <recent name="C:\Users\Lydia\CSI3334GroupProject\H Files" />
+      <recent name="C:\Users\Lydia\CSI3334GroupProject\CPP Files" />
+      <recent name="C:\Users\Lydia\CSI3334GroupProject\Board" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="CSI3334GroupProject" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="CSI3334GroupProject" TARGET_NAME="CSI3334GroupProject" CONFIG_NAME="Debug-MSYS2 UCRT64" RUN_TARGET_PROJECT_NAME="CSI3334GroupProject" RUN_TARGET_NAME="CSI3334GroupProject">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="19a8f451-3733-4b7d-ac3e-d6d1c8f65f23" name="Changes" comment="" />
+      <created>1794282619880</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794282619880</updated>
+      <workItem from="1794282622768" duration="384000" />
+      <workItem from="1794441361105" duration="4765000" />
+      <workItem from="1794775726270" duration="253000" />
+      <workItem from="1795714387376" duration="3990000" />
+      <workItem from="1795977992629" duration="6975000" />
+      <workItem from="1795995626993" duration="602000" />
+      <workItem from="1796344234844" duration="5606000" />
+      <workItem from="1796413400831" duration="3183000" />
+      <workItem from="1796505194935" duration="1928000" />
+      <workItem from="1796507554152" duration="615000" />
+    </task>
+    <task id="LOCAL-00001" summary="compiles">
+      <option name="closed" value="true" />
+      <created>1795794390192</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1795794390192</updated>
+    </task>
+    <task id="LOCAL-00002" summary="added test mode option">
+      <option name="closed" value="true" />
+      <created>1795984425876</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1795984425877</updated>
+    </task>
+    <task id="LOCAL-00003" summary="fixed weird inline stuff">
+      <option name="closed" value="true" />
+      <created>1796398465430</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796398465430</updated>
+    </task>
+    <task id="LOCAL-00004" summary="good design">
+      <option name="closed" value="true" />
+      <created>1796505883644</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796505883644</updated>
+    </task>
+    <task id="LOCAL-00005" summary="good design">
+      <option name="closed" value="true" />
+      <created>1796505920461</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796505920461</updated>
+    </task>
+    <task id="LOCAL-00006" summary="format + Good Design file!">
+      <option name="closed" value="true" />
+      <created>1796507002247</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796507002247</updated>
+    </task>
+    <task id="LOCAL-00007" summary="format + Good Design file!">
+      <option name="closed" value="true" />
+      <created>1796508116434</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796508116434</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="compiles" />
+    <MESSAGE value="added test mode option" />
+    <MESSAGE value="fixed weird inline stuff" />
+    <MESSAGE value="good design" />
+    <MESSAGE value="format + Good Design file!" />
+    <option name="LAST_COMMIT_MESSAGE" value="format + Good Design file!" />
+  </component>
+</project>
