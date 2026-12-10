@@ -1,0 +1,6 @@
+All group members contributed significantly in different ways to the project.
+Tor focused on underlying design and game logic,
+Lydia
+Addison
+Victor
+Rebecca
